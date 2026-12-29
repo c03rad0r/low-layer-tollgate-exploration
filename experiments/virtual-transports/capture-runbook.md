@@ -15,6 +15,10 @@ iproute2/kernel versions, fields and counter meanings differ. Arbitrary source
 profiles, absent/unknown versions, null routes and unknown keys are rejected, not
 silently mapped to a successful synthetic default.
 
+A separate [R1 saved-source importer](raw-import-runbook.md) now supports only
+pinned route-get and single-stream iperf JSON profiles plus independently supplied
+normalized socket observations. This does not add a generic ss parser or collection.
+
 ## Future read-only source examples — NOT executed
 
 The following are proposed operator commands only; none was executed for these

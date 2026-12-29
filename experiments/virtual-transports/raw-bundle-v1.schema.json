@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saved-source bundle v1 (producer attestations, not authentication)",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "clock", "provenance", "observations", "route", "benchmark"],
+  "properties": {
+    "version": {"const": 1, "type": "integer"},
+    "clock": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "provenance": {"type": "object"},
+    "observations": {"type": ["object", "null"], "not": {"anyOf": [{"type": "object", "required": ["route"]}, {"type": "object", "required": ["benchmark"]}, {"type": "object", "required": ["provenance"]}]}, "description": "Externally verified normalized socket/subflow observations and optional evidence context. Full capture schema checked after assembly. Null preserves unavailable negotiation/association."},
+    "route": {"$ref": "#/$defs/source"},
+    "benchmark": {"$ref": "#/$defs/source"}
+  },
+  "$defs": {
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "version", "command", "output", "socket_id", "direction", "start_s", "end_s"],
+      "properties": {
+        "profile": {"type": "string", "enum": ["iproute2-6.1-route-get-json", "iperf3-3.12-tcp-json"]},
+        "version": {"type": "string", "minLength": 1, "maxLength": 2048},
+        "command": {"type": "string", "minLength": 1, "maxLength": 2048},
+        "output": {"type": "string", "minLength": 1, "maxLength": 16384},
+        "socket_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "direction": {"enum": ["forward", "reverse"]},
+        "start_s": {"type": "number", "minimum": 0, "maximum": 1000000000000},
+        "end_s": {"type": "number", "minimum": 0, "maximum": 1000000000000}
+      }
+    }
+  }
+}
