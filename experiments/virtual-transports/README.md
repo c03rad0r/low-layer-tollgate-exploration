@@ -3,6 +3,10 @@
 Read-only fixture replay; **not a hardware pass, SLA, controller, price engine, or deployment**.
 No shell commands, socket collectors, network access, credentials, topology mutation or payment operations exist in the CLI.
 
+VT-02 preparation: [datagram trace contract and decision runbook](vt02-decision-runbook.md),
+with [synthetic stall fixture](datagram-fixtures/stall.json). File-only measurement
+replay, not a relay or physical UDP/MPTCP result.
+
 ## Reproduce
 
 Python 3.10+ and `jsonschema>=4.18,<5`; tests additionally require pytest and coverage.

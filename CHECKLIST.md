@@ -43,6 +43,19 @@ to the bottom with a date.
 - [ ] Human review, merge and canonical-default verification of R4 (not self-approved).
 - Hardware calibration/live pricing/payments remain **NOT RUN**; no R1/R2/R3/R5 completion claim.
 
+## S1–S2 — offline VT-02 preparation (2026-12-29)
+
+- [x] S1 bounded synthetic file-only send/arrival contract and deadline replay;
+      identical sends for baseline/stalled stream, unknown/truncated observation,
+      duplicate/reorder, censored delivery gaps and sampled sustained recovery.
+- [x] S2 [future decision runbook](experiments/virtual-transports/vt02-decision-runbook.md)
+      and deterministic contract/unit/CLI tests. [Raw local evidence](results/VT-s1-s2-2026-12-29.md):
+      244 offline tests; new replay 126/126 lines and 62/62 branches (100% each);
+      existing sidecar 194 tests + 14 subtests. Not a CI or real transport claim.
+- [ ] S1–S2 normal PR landing and canonical merged-tree verification.
+- VT-01/02/03 physical work remains **NOT RUN**; no sockets, relay, payment,
+  routing, identity or deployed-artifact changes. P/Q/R are not reimplemented.
+
 ## Phase 0 — seams
 
 - [x] Create repo, `AGENTS.md`, docs skeleton
