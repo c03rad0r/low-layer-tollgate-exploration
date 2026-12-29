@@ -129,6 +129,71 @@ def test_benchmark_ambiguous_window_direction(change):
     assert r.translate(data)['status'] == 'incomplete'
 
 
+@pytest.mark.parametrize('name', ['active', 'reverse'])
+def test_pinned_client_role_flags(name):
+    data = bundle(name)
+    source = json.loads(data['benchmark']['output'])
+    expected = name == 'active'
+    assert source['end']['sum_received']['sender'] is expected
+    assert source['end']['streams'][0]['receiver']['sender'] is expected
+    for item in (source['end']['sum_received'], source['end']['streams'][0]['receiver']):
+        item['sender'] = not expected
+    data['benchmark']['output'] = json.dumps(source)
+    result = r.translate(data)
+    assert result['status'] == 'incomplete'
+    assert result['reasons'] == ['benchmark: not a matching client-side summary']
+
+
+@pytest.mark.parametrize('name,classification', [
+    ('fallback', 'no-provable-bond'), ('backup', 'present-but-idle-or-backup')])
+def test_non_active_pipeline(name, classification):
+    evidence = c.translate(r.translate(bundle(name))['capture'])['evidence']
+    assert doctor.analyze(evidence)['runs'][0]['classification'] == classification
+
+
+def test_route_prediction_does_not_replace_observed_flow_device():
+    data = bundle()
+    data['observations']['flows'][0]['device'] = 'unintended'
+    normalized = r.translate(data)['capture']
+    assert normalized['route']['device'] == normalized['expected_route']
+    assert normalized['flows'][0]['device'] == 'unintended'
+    evidence = c.translate(normalized)['evidence']
+    assert doctor.analyze(evidence)['runs'][0]['classification'] == 'wrong-egress'
+    mutate_output(data, 'route', lambda v: v[0].update(dev='unintended-route'))
+    assert r.translate(data)['capture']['route']['device'] == 'unintended-route'
+
+
+def test_route_only_never_proves_bond_and_reports_legacy_semantics():
+    data = bundle()
+    data['observations']['flows'] = []
+    result = r.translate(data)
+    assert result['diagnostics']['route_basis'] == 'lookup-prediction-only'
+    assert result['diagnostics']['egress_basis'] == 'independent-observations-only'
+    assert result['diagnostics']['clock'] == data['clock']
+    evidence = c.translate(result['capture'])['evidence']
+    assert doctor.analyze(evidence)['runs'][0]['classification'] == 'no-provable-bond'
+
+
+def test_unknown_counters_are_not_filled_from_receiver_total():
+    normalized = r.translate(bundle('missing-counters'))['capture']
+    assert normalized['flows'] == raw('missing-counters')['flows']
+    result = c.translate(normalized)
+    assert result['status'] == 'incomplete'
+    assert 'missing counters' in ' '.join(result['reasons'])
+
+
+def test_asymmetric_receiver_and_local_duration_is_incomplete():
+    data = bundle()
+    # iperf 3.12 stream receiver.seconds can be local end_time while its end
+    # and sum_received.seconds use receiver_time. Never guess alignment.
+    mutate_output(data, 'benchmark', lambda v:
+                  v['end']['streams'][0]['receiver'].update(seconds=9.9))
+    result = r.translate(data)
+    assert result['status'] == 'incomplete'
+    assert result['capture'] is None
+    assert 'benchmark: ambiguous receiver summary' in result['reasons']
+
+
 def test_public_bundle():
     data = r.decode((ROOT / 'raw-bundles/synthetic.json').read_text())
     result = r.translate(data)

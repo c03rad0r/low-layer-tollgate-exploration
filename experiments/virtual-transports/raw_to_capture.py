@@ -71,7 +71,9 @@ def translate(bundle):
                 **receiver_schema(), 'required': ['socket', *receiver_schema()['required']],
                 'properties': {**receiver_schema()['properties'], 'socket': {'type': 'integer', 'minimum': 0}}}}}}}})
     reasons = []
-    result = dict(version=1, status='incomplete', reasons=reasons, sources=sources, capture=None)
+    result = dict(version=1, status='incomplete', reasons=reasons, sources=sources, capture=None,
+                  diagnostics=dict(route_basis='lookup-prediction-only',
+                                   egress_basis='independent-observations-only', clock=bundle['clock']))
     observations = bundle['observations']
     if observations is None:
         reasons.append('socket negotiation/association unavailable; ss text unsupported')

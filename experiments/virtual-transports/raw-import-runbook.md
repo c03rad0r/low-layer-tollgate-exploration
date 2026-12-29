@@ -14,6 +14,13 @@ not discovered by this importer. Physical VT-01/02/03 **NOT RUN**.
   `error`, `deleted`, non-unicast type, absent/null dev and multiple candidates.
   Other route diagnostic fields are retained in the source excerpt, not interpreted.
   A route prediction is not observed packet egress or subflow/device association.
+  The existing capture-v1 translator places this lookup in the legacy evidence-v1
+  `socket.observed_route` field. In R1 that field remains ONLY a route prediction:
+  a mismatch is a diagnostic veto, not proof of actual wrong packet egress, and a
+  match cannot prove a bond. Actual per-flow device associations and useful-byte
+  counters must be independently attested in observations. The importer envelope
+  explicitly reports `diagnostics.route_basis=lookup-prediction-only` and
+  `egress_basis=independent-observations-only`; retain it with doctor output.
 - `iperf3-3.12-tcp-json`, version `iperf 3.12`: saved client-side `-J` TCP JSON,
   one connected stream, no omitted warm-up or bidirectional mode. Requires
   `start.version`, `start.test_start.{protocol,num_streams,omit,reverse}`,
@@ -21,7 +28,10 @@ not discovered by this importer. Physical VT-01/02/03 **NOT RUN**.
   `end.streams[0].receiver`. Summary/stream start/end/seconds/bytes/sender must
   agree; receiver socket must match the process-local connected socket. Relative
   start must be 0 and end/seconds exactly the declared manifest duration (no
-  tolerance or rounding-based alignment). Client forward summaries have sender
+  tolerance or rounding-based alignment). In pinned 3.12 the stream receiver's
+  `seconds` is local `end_time`, while its `end` and aggregate receiver `seconds`
+  use `receiver_time`; differing values are conservatively incomplete, not rounded
+  or repaired. Client forward summaries have sender
   true, reverse false: this flag describes the reporting stream's local role,
   NOT whether the bytes are receiver delivery. Only receiver `bytes` is imported;
   never use `sum_sent`, rates, TCP RTT or interface counters as a substitute.

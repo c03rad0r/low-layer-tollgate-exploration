@@ -13,7 +13,10 @@ not the adopted baseline. The [offline replay tool](experiments/virtual-transpor
 and Q0–Q4 are landed (see CHECKLIST). R1 [saved-source parsing](experiments/virtual-transports/raw-import-runbook.md)
 adds only pinned route-get/iperf JSON with independent normalized socket observations;
 R1 is pending normal human review/check gates and canonical-default verification, **not landed**.
-[Local evidence](results/VT-raw-import-2026-12-29.md) is not physical validation.
+[Semantic revalidation](results/VT-r1-2026-12-29.md): 156 offline tests,
+importer 94/94 executable lines and 32/32 branch destinations. Route lookup is
+prediction only; per-flow egress/progress needs independent observations.
+This is not physical validation.
 B1 requires authorized bench readiness;
 no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
 kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
