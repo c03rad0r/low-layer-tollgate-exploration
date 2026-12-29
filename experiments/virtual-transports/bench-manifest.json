@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "fixture_class": "synthetic",
+  "fixture_id": "synthetic-r2",
+  "modes": ["direct", "relay_a", "relay_b", "bond"],
+  "profiles": {
+    "symmetric": {"a_mbit_s": 20, "b_mbit_s": 20, "a_rtt_ms": 20, "b_rtt_ms": 20, "shared_cap_mbit_s": null},
+    "asymmetric": {"a_mbit_s": 40, "b_mbit_s": 5, "a_rtt_ms": 20, "b_rtt_ms": 100, "shared_cap_mbit_s": null},
+    "shared": {"a_mbit_s": 20, "b_mbit_s": 20, "a_rtt_ms": 20, "b_rtt_ms": 20, "shared_cap_mbit_s": 20}
+  },
+  "directions": ["forward", "reverse"],
+  "sessions": ["s01", "s02"],
+  "blocks_per_session": 10,
+  "workload": {"streams": [1, 4], "warmup_s": 10, "duration_s": 60, "sample_interval_s": 1, "idle_probe_s": 10, "probe_interval_ms": 100, "client": "wired", "target": "lab-local-fixed-receiver", "encapsulation": "same-relay-tunnel-except-direct-diagnostic"},
+  "fault_timeline": [
+    {"at_s": 20, "action": "primary_loss"},
+    {"at_s": 30, "action": "primary_restore"},
+    {"at_s": 40, "action": "backup_loss"},
+    {"at_s": 50, "action": "backup_restore"}
+  ],
+  "stop_criteria": ["management or payment/control reachability lost", "unauthorized egress or fallback on measured socket", "unexpected real payment or production target", "disk reserve below 1 GiB", "unbounded queue or CPU thermal limit", "counter reset, missing clock alignment or attribution: invalidate and retain run"],
+  "cleanup": ["retain raw failed and zero-delivery artifacts before interpretation", "restore predeclared isolated fixture shaping/routes/backup flags from snapshot", "verify independent management and payment/control reachability", "verify original route and interface state and release reservation only after human review"],
+  "capabilities": ["isolated authorized fixture and reservation", "endpoint capacity exceeds sum of shaped legs", "independent management and test payment/control path", "actual benchmark socket MPTCP negotiation and fallback detection", "two established subflows mapped to intended egress with directional byte progress", "initial route/source and reverse path attribution", "PM/scheduler and backup flags observable; weighted scheduling NOT SUPPORTED unless independently proven", "per-core CPU, MTU/MSS, NIC/tunnel counters and raw underlay baselines", "monotonic clock and cross-node alignment", "saved raw files and source/build/artifact identity", "FIPS private approved build and session queries if later authorized", "isolated test mint and ledger reconciliation if later authorized"]
+}

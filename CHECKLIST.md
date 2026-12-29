@@ -280,3 +280,14 @@ Result: `results/FIPS-APPLICATION-2026-11-11-account-payment-binding.md`, checkl
 - [ ] Q2 local mint image: ours or reuse
 - [ ] Q3 BLE hardware on any fleet node
 - [ ] Q4 default exposure cap for link sessions
+
+## VT R2 — bench preparation (2026-12-29)
+
+- [x] R2 implementation and local file-only replay: deterministic four-mode template,
+      profiles/directions, paired order, workload, separate faults, naming,
+      stop/cleanup and capability checklist. [Evidence](results/VT-r2-2026-12-29.md):
+      111 offline tests; new logic 35/35 statements and 6/6 branch destinations;
+      existing sidecar 194 tests + 14 subtests. No target execution.
+- [ ] R2 human review, merge and canonical-default verification (not self-approved).
+- [ ] Hardware capability and VT-01 acceptance NOT RUN; bench/authorization gate
+      unchanged. Other R slices are not claimed complete here.
