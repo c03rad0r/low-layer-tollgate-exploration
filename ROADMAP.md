@@ -4,6 +4,17 @@ Each phase has an exit criterion that is a *measurement*, not a feeling. If an
 experiment invalidates an assumption, update `docs/` and this file in the same
 commit.
 
+## Virtual transport baseline — offline first
+
+[EXPERIMENTS.md](EXPERIMENTS.md) and [ADR 0025](docs/0025-priced-virtual-transports.md)
+set the current ownership boundary: local authorized transport selection below FIPS;
+FIPS retains next-hop routing. Earlier price-in-link-cost experiments are historical,
+not the adopted baseline. The [offline replay tool](experiments/virtual-transports/README.md)
+is submitted for review, not physical validation. P5 remains blocked on normal human
+approval and canonical-default merge verification. B1 requires authorized bench readiness;
+no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
+kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
+
 ## Phase 0 — Seams (1 week)
 
 Confirm F1–F4 from the plan, and run the three experiments that can invalidate

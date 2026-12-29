@@ -1,0 +1,3874 @@
+{
+  "version": 1,
+  "fixture": "synthetic",
+  "source_sha": "synthetic-not-a-build",
+  "artifact_digest": "synthetic-not-a-binary",
+  "endpoint_class": "controlled-host-replay",
+  "scheduler": "synthetic",
+  "topology": "A--independent-a,b--shared-terminator-B",
+  "raw_artifact": "fixtures/symmetric.json",
+  "gates": {
+    "min_blocks": 10,
+    "min_sessions": 2,
+    "uplift": 0.2,
+    "rtt_ratio": 1.2,
+    "max_interruption_s": 5,
+    "min_recovery_mbps": 10,
+    "min_primary_events": 2
+  },
+  "runs": [
+    {
+      "run_id": "synthetic-0-direct",
+      "block": "0",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 0,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-0-relay-a",
+      "block": "0",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 0,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-0-relay-b",
+      "block": "0",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 0,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-0-bond",
+      "block": "0",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 0,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": true,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-1-direct",
+      "block": "1",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 60,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-1-relay-a",
+      "block": "1",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 60,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-1-relay-b",
+      "block": "1",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 60,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-1-bond",
+      "block": "1",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 60,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "backup",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-2-direct",
+      "block": "2",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 120,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-2-relay-a",
+      "block": "2",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 120,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-2-relay-b",
+      "block": "2",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 120,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-2-bond",
+      "block": "2",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 120,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "wrong",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-3-direct",
+      "block": "3",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 180,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-3-relay-a",
+      "block": "3",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 180,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-3-relay-b",
+      "block": "3",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 180,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-3-bond",
+      "block": "3",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 180,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": true,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-4-direct",
+      "block": "4",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 240,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-4-relay-a",
+      "block": "4",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 240,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-4-relay-b",
+      "block": "4",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 240,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-4-bond",
+      "block": "4",
+      "session": "0",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 240,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "stale",
+        "value": null,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-5-direct",
+      "block": "5",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 300,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-5-relay-a",
+      "block": "5",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 300,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-5-relay-b",
+      "block": "5",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 300,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-5-bond",
+      "block": "5",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 300,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 20,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-6-direct",
+      "block": "6",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 360,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-6-relay-a",
+      "block": "6",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 360,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-6-relay-b",
+      "block": "6",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 360,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-6-bond",
+      "block": "6",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 360,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "correlated",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-7-direct",
+      "block": "7",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 420,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-7-relay-a",
+      "block": "7",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 420,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-7-relay-b",
+      "block": "7",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 420,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-7-bond",
+      "block": "7",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 420,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": [
+        "shared-bottleneck",
+        "asymmetric-rtt"
+      ]
+    },
+    {
+      "run_id": "synthetic-8-direct",
+      "block": "8",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 480,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-8-relay-a",
+      "block": "8",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 480,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-8-relay-b",
+      "block": "8",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 480,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-8-bond",
+      "block": "8",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 480,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-9-direct",
+      "block": "9",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "direct",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 540,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-9-relay-a",
+      "block": "9",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-a",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 540,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 100,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 125000000,
+      "wire_bytes": 150000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 150000000,
+        "independent_bytes": 150000000,
+        "buyer_msat": 150.0,
+        "seller_msat": 150.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-9-relay-b",
+      "block": "9",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "relay-b",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 540,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 10,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 90,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 112500000,
+      "wire_bytes": 135000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": false,
+        "fallback": false,
+        "expected_route": "b",
+        "observed_route": "b",
+        "subflows": [
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 135000000,
+        "independent_bytes": 135000000,
+        "buyer_msat": 135.0,
+        "seller_msat": 135.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [],
+      "hints": []
+    },
+    {
+      "run_id": "synthetic-9-bond",
+      "block": "9",
+      "session": "1",
+      "profile": "symmetric",
+      "direction": "forward",
+      "mode": "bond",
+      "workload": "one-stream-wired-10s-warmup-2s",
+      "endpoint": "same-terminator",
+      "target": "same-receiver",
+      "tunnel": "same-encapsulation",
+      "wall_time": "2026-12-29T00:00:00Z",
+      "monotonic_start_s": 540,
+      "duration_s": 10,
+      "clock_alignment": "synthetic-single-clock",
+      "goodput": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "loaded_rtt": {
+        "status": "ok",
+        "value": 11,
+        "unit": "ms",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "capacity": {
+        "status": "ok",
+        "value": 200,
+        "unit": "Mbit/s",
+        "basis": "estimated",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "carried": {
+        "status": "ok",
+        "value": 150,
+        "unit": "Mbit/s",
+        "basis": "measured",
+        "method": "synthetic-fixed",
+        "age_s": 0
+      },
+      "delivered_bytes": 187500000,
+      "wire_bytes": 225000000,
+      "socket": {
+        "status": "ok",
+        "negotiated": true,
+        "fallback": false,
+        "expected_route": "a",
+        "observed_route": "a",
+        "subflows": [
+          {
+            "leg": "a",
+            "expected_device": "device-a",
+            "observed_device": "device-a",
+            "expected_address_class": "sanitized-a",
+            "observed_address_class": "sanitized-a",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          },
+          {
+            "leg": "b",
+            "expected_device": "device-b",
+            "observed_device": "device-b",
+            "expected_address_class": "sanitized-b",
+            "observed_address_class": "sanitized-b",
+            "role": "active",
+            "status": "ok",
+            "start_bytes": 0,
+            "end_bytes": 1000,
+            "reset": false,
+            "scope": "actual-benchmark-socket-direction"
+          }
+        ]
+      },
+      "quote": {
+        "status": "ok",
+        "revision": "fixed-v1",
+        "unit": "wire-bytes/msat",
+        "scope": "server-tunnel",
+        "direction": "forward",
+        "bytes_per_msat": 1000000,
+        "meter_bytes": 225000000,
+        "independent_bytes": 225000000,
+        "buyer_msat": 225.0,
+        "seller_msat": 225.0,
+        "refund_msat": 0,
+        "rounding_msat": 0,
+        "budget_msat": 1000,
+        "authorized": true,
+        "control_allowance_bytes": 0
+      },
+      "failures": [
+        {
+          "kind": "primary",
+          "status": "ok",
+          "interruption_s": 1,
+          "survived": true,
+          "recovered_mbps": 50
+        }
+      ],
+      "hints": []
+    }
+  ]
+}

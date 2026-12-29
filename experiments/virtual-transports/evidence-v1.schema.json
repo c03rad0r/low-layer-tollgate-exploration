@@ -1,0 +1,782 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tollgate:virtual-transport-evidence:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "fixture": {
+      "enum": [
+        "synthetic",
+        "sanitized"
+      ]
+    },
+    "source_sha": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "artifact_digest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "endpoint_class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "scheduler": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "topology": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "raw_artifact": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_blocks": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "min_sessions": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "uplift": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rtt_ratio": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_interruption_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_recovery_mbps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_primary_events": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "required": [
+        "min_blocks",
+        "min_sessions",
+        "uplift",
+        "rtt_ratio",
+        "max_interruption_s",
+        "min_recovery_mbps",
+        "min_primary_events"
+      ]
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "block": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "session": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "profile": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "direction": {
+            "enum": [
+              "forward",
+              "reverse"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "direct",
+              "relay-a",
+              "relay-b",
+              "bond"
+            ]
+          },
+          "workload": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "endpoint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "tunnel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "wall_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "monotonic_start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "clock_alignment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "goodput": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "Mbit/s"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "measured",
+                  "estimated"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "age_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "value",
+              "unit",
+              "basis",
+              "method",
+              "age_s"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "loaded_rtt": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "ms"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "measured",
+                  "estimated"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "age_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "value",
+              "unit",
+              "basis",
+              "method",
+              "age_s"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "capacity": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "Mbit/s"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "measured",
+                  "estimated"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "age_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "value",
+              "unit",
+              "basis",
+              "method",
+              "age_s"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "carried": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "Mbit/s"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "measured",
+                  "estimated"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "age_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "value",
+              "unit",
+              "basis",
+              "method",
+              "age_s"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "delivered_bytes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wire_bytes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "socket": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "negotiated": {
+                "type": "boolean"
+              },
+              "fallback": {
+                "type": "boolean"
+              },
+              "expected_route": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "observed_route": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "subflows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "leg": {
+                      "enum": [
+                        "a",
+                        "b"
+                      ]
+                    },
+                    "expected_device": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "observed_device": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_address_class": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "observed_address_class": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "role": {
+                      "enum": [
+                        "active",
+                        "backup",
+                        "unexpected"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "ok",
+                        "missing",
+                        "stale",
+                        "unsupported"
+                      ]
+                    },
+                    "start_bytes": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "end_bytes": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "reset": {
+                      "type": "boolean"
+                    },
+                    "scope": {
+                      "enum": [
+                        "actual-benchmark-socket-direction"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "leg",
+                    "expected_device",
+                    "observed_device",
+                    "expected_address_class",
+                    "observed_address_class",
+                    "role",
+                    "status",
+                    "start_bytes",
+                    "end_bytes",
+                    "reset",
+                    "scope"
+                  ]
+                },
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "status",
+              "negotiated",
+              "fallback",
+              "expected_route",
+              "observed_route",
+              "subflows"
+            ]
+          },
+          "quote": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing",
+                  "stale",
+                  "unsupported"
+                ]
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "unit": {
+                "enum": [
+                  "wire-bytes/msat"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "server-tunnel"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "forward",
+                  "reverse"
+                ]
+              },
+              "bytes_per_msat": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "meter_bytes": {
+                "type": "number",
+                "minimum": 0
+              },
+              "independent_bytes": {
+                "type": "number",
+                "minimum": 0
+              },
+              "buyer_msat": {
+                "type": "number",
+                "minimum": 0
+              },
+              "seller_msat": {
+                "type": "number",
+                "minimum": 0
+              },
+              "refund_msat": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rounding_msat": {
+                "type": "number",
+                "minimum": 0
+              },
+              "budget_msat": {
+                "type": "number",
+                "minimum": 0
+              },
+              "authorized": {
+                "type": "boolean"
+              },
+              "control_allowance_bytes": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "revision",
+              "unit",
+              "scope",
+              "direction",
+              "bytes_per_msat",
+              "meter_bytes",
+              "independent_bytes",
+              "buyer_msat",
+              "seller_msat",
+              "refund_msat",
+              "rounding_msat",
+              "budget_msat",
+              "authorized",
+              "control_allowance_bytes"
+            ]
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "primary",
+                    "backup",
+                    "restore",
+                    "correlated"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "missing",
+                    "stale",
+                    "unsupported"
+                  ]
+                },
+                "interruption_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "survived": {
+                  "type": "boolean"
+                },
+                "recovered_mbps": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "status",
+                "interruption_s",
+                "survived",
+                "recovered_mbps"
+              ]
+            }
+          },
+          "hints": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "shared-bottleneck",
+                "asymmetric-rtt",
+                "mtu",
+                "cpu",
+                "capacity-cap"
+              ]
+            }
+          }
+        },
+        "required": [
+          "run_id",
+          "block",
+          "session",
+          "profile",
+          "direction",
+          "mode",
+          "workload",
+          "endpoint",
+          "target",
+          "tunnel",
+          "wall_time",
+          "monotonic_start_s",
+          "duration_s",
+          "clock_alignment",
+          "goodput",
+          "loaded_rtt",
+          "capacity",
+          "carried",
+          "delivered_bytes",
+          "wire_bytes",
+          "socket",
+          "quote",
+          "failures",
+          "hints"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "fixture",
+    "source_sha",
+    "artifact_digest",
+    "endpoint_class",
+    "scheduler",
+    "topology",
+    "raw_artifact",
+    "gates",
+    "runs"
+  ]
+}

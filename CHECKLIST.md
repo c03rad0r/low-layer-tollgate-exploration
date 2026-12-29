@@ -3,6 +3,15 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
+## Priced virtual transports — offline review (2026-12-29)
+
+- [~] P0–P4: [experiment tracker](EXPERIMENTS.md), [ADR](docs/0025-priced-virtual-transports.md),
+      [portable schema/read-only doctor/fixtures/dashboard](experiments/virtual-transports/README.md).
+      Offline tests pass; do not mark complete until canonical merge verified.
+- [!] P5: required human review/approval and canonical-default merge verification pending.
+- [!] B1: physical bench/PRTA acceptance, payments, fleet Grafana deployment and automatic steering not performed.
+- Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
+
 ## Phase 0 — seams
 
 - [x] Create repo, `AGENTS.md`, docs skeleton
