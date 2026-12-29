@@ -15,6 +15,16 @@ approval and canonical-default merge verification. B1 requires authorized bench 
 no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
 kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
 
+### R4 / VT-06 offline slice
+
+The [finite synthetic tariff comparison](experiments/virtual-transports/tariff-replay.md)
+is locally implemented/tested; [evidence](results/VT-r4-2026-12-29.md) reports
+100% new line/branch coverage and existing suite results. Accepted quotes stay
+immutable; only new synthetic quotes can receive bounded published discounts.
+Reserve/latency/budget constraints remain hard limits, not price-derived capacity.
+Human review, merge/default verification and physical calibration are pending.
+This adds no live pricing, payments, controller or SLA, and closes no other R slice.
+
 ## Phase 0 — Seams (1 week)
 
 Confirm F1–F4 from the plan, and run the three experiments that can invalidate

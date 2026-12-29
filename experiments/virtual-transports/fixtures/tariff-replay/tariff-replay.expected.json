@@ -1,0 +1,391 @@
+{
+  "discount": {
+    "allocation_changes": 6,
+    "delivered_bytes": 260,
+    "mean_delivered_bytes_per_second": 37.142857142857146,
+    "price_changes": 5,
+    "rows": [
+      {
+        "cumulative_spend_msat": 0,
+        "delivered_bytes": 0,
+        "demand_bytes": 0,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          }
+        },
+        "loaded_latency_ms": null,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "idle",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 840,
+        "delivered_bytes": 80,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 6,
+          "b": 15
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 1440,
+        "delivered_bytes": 40,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 10,
+          "b": 15
+        },
+        "quote_id": "failure",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 1560,
+        "delivered_bytes": 20,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 20,
+            "loaded_latency_ms": 40.0,
+            "reserve_remaining_bytes": 70,
+            "utilization": 0.3
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          }
+        },
+        "loaded_latency_ms": 40.0,
+        "prices": {
+          "a": 6,
+          "b": 15
+        },
+        "quote_id": "shared",
+        "shared_reserve_remaining_bytes": 20
+      },
+      {
+        "cumulative_spend_msat": 2160,
+        "delivered_bytes": 40,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 5,
+            "utilization": 0.95
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 6,
+          "b": 15
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 2160,
+        "delivered_bytes": 0,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": null,
+            "utilization": null
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": null,
+            "utilization": null
+          }
+        },
+        "loaded_latency_ms": null,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "stale",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 3000,
+        "delivered_bytes": 80,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 6,
+          "b": 15
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      }
+    ],
+    "spend_msat": 3000,
+    "unmet_ticks": 4,
+    "zero_delivery_ticks": 2
+  },
+  "fixed": {
+    "allocation_changes": 6,
+    "delivered_bytes": 260,
+    "mean_delivered_bytes_per_second": 37.142857142857146,
+    "price_changes": 0,
+    "rows": [
+      {
+        "cumulative_spend_msat": 0,
+        "delivered_bytes": 0,
+        "demand_bytes": 0,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          }
+        },
+        "loaded_latency_ms": null,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "idle",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 1200,
+        "delivered_bytes": 80,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 2000,
+        "delivered_bytes": 40,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "failure",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 2200,
+        "delivered_bytes": 20,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 20,
+            "loaded_latency_ms": 40.0,
+            "reserve_remaining_bytes": 70,
+            "utilization": 0.3
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 90,
+            "utilization": 0.1
+          }
+        },
+        "loaded_latency_ms": 40.0,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "shared",
+        "shared_reserve_remaining_bytes": 20
+      },
+      {
+        "cumulative_spend_msat": 3000,
+        "delivered_bytes": 40,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": 5,
+            "utilization": 0.95
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 3000,
+        "delivered_bytes": 0,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": null,
+            "utilization": null
+          },
+          "b": {
+            "delivered_bytes": 0,
+            "loaded_latency_ms": null,
+            "reserve_remaining_bytes": null,
+            "utilization": null
+          }
+        },
+        "loaded_latency_ms": null,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "stale",
+        "shared_reserve_remaining_bytes": null
+      },
+      {
+        "cumulative_spend_msat": 4200,
+        "delivered_bytes": 80,
+        "demand_bytes": 80,
+        "legs": {
+          "a": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          },
+          "b": {
+            "delivered_bytes": 40,
+            "loaded_latency_ms": 60.0,
+            "reserve_remaining_bytes": 50,
+            "utilization": 0.5
+          }
+        },
+        "loaded_latency_ms": 60.0,
+        "prices": {
+          "a": 10,
+          "b": 20
+        },
+        "quote_id": "normal",
+        "shared_reserve_remaining_bytes": null
+      }
+    ],
+    "spend_msat": 4200,
+    "unmet_ticks": 4,
+    "zero_delivery_ticks": 2
+  },
+  "schema_version": "vt-tariff-result-v1",
+  "synthetic": true,
+  "tick_seconds": 1
+}

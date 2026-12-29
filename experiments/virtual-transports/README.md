@@ -20,6 +20,12 @@ python experiments/virtual-transports/bond_doctor.py experiments/virtual-transpo
 
 Exit 0 means valid evidence analyzed, **not acceptance passed**. Exit 2 means invalid schema, JSON, arguments or input I/O. Inspect each gate's PASS/FAIL/INSUFFICIENT, never exit status as a product gate. Unknown schema versions and unknown properties are rejected. There are no live adapters. The [capture-v1 contract/runbook](capture-runbook.md) supplies a bounded offline normalized-JSON translator, not an arbitrary `ss` parser. See the runbook for attribution and full-v1-context requirements.
 
+## R4 synthetic tariff comparison
+
+A separate [VT-06 finite tariff replay](tariff-replay.md) compares fixed tariffs
+against bounded published spare-capacity discounts on new synthetic quotes only.
+It is not a live price engine and does not change evidence-v1 or its fixtures.
+
 ## Contract and identity
 
 `evidence-v1.schema.json` is Draft 2020-12, with explicit version, strict properties and bounded enums. `symmetric.json` is entirely synthetic: 10 paired blocks across two sessions, four modes each. `negative.json` preserves failures (fallback, idle backup, wrong egress, reset, stale evidence, spend mismatch, correlated loss). `invalid.json` exercises parser failure. Generator output is byte-tested.

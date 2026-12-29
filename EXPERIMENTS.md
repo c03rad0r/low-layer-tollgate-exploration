@@ -70,6 +70,18 @@ Use FIPS control-socket `show_peers` (MMP and effective depth), `show_links`, `s
 - [ ] Compare observed utilization (wire rate / estimated usable capacity), headroom (estimated capacity minus offered/carried load, label which), and payload efficiency (delivered useful bytes / wire bytes). Track direction, time window, workload, estimate method, confidence, and age. Unknown capacity means unknown utilization; idle goodput is not a capacity estimate. For LoRa include charged versus available airtime and duty limits; for MPTCP include retransmits/reinjection and loaded RTT. BDP (rate × RTT) tells how much must be in flight to fill the pipe, not how busy it is. FIPS `show_mmp` exposes derived goodput/ETX/RTT and related observations, not the denominator for usable headroom or a price.
 - [ ] Replay synthetic demand and failures against fixed tariffs versus bounded, published discounts for genuinely spare capacity. Protect reserve capacity, price floor, latency and budget; never reprice an accepted quote. Compare utilization, delivered goodput, loaded latency, spend, outage performance and stability. Test standby reserve, idle/no demand, shared bottleneck, stale samples, and cheap-leg overload so low utilization does not automatically produce a discount. Promote nothing to automatic live pricing from simulation alone.
 
+### R4 local offline implementation (2026-12-29)
+
+Finite synthetic VT-06 replay is implemented and locally tested in
+[`tariff_replay.py`](experiments/virtual-transports/tariff_replay.py), with a
+[strict separate contract/model](experiments/virtual-transports/tariff-replay.md).
+[Raw evidence and exact commands](results/VT-r4-2026-12-29.md): 125 offline tests,
+new logic 91/91 statements and 34/34 branch destinations, both 100%.
+Fixed and discount runs preserve failed/idle rows, accepted quote prices,
+budget, latency, price floor, reserve and shared-capacity bounds. Local completion
+only; review/merge/default verification pending. VT-06 physical calibration and
+live pricing remain unchecked; no automatic promotion from simulation.
+
 ## Resilience measurement and product gate
 
 - [ ] Define availability as the fraction of a stated service window meeting the workload's minimum useful rate and maximum latency (unknown observation time separately disclosed). Inject primary loss, backup loss, restoration and correlated/shared failures independently; capture first missed deadline, time until a sustained recovery, outage count/duration, recovery goodput, p50/p95 interruption, delivery ratio and session survival. Compare against both single legs and static backup; publish failed/zero-delivery runs. Record backup-path and common relay dependencies. A speed-and-resilience claim requires the same policy/profile to pass both gates in VT-01, not the best result from two different modes.
