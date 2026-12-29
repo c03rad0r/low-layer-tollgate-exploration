@@ -3,22 +3,24 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
-## Priced virtual transports — offline capture review (2026-12-29)
+## Priced virtual transports — offline capture landed (2026-12-29)
 
 - [x] P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6),
       canonical master verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`.
       [Recorded local evidence](results/VT-offline-2026-12-29.md) is not hardware acceptance.
-- [~] Q0: fresh canonical-base isolated worktree; preserve fork-only `162ebfd` and existing offline worktree.
-- [~] Q1: [capture contract/runbook](experiments/virtual-transports/capture-runbook.md) and sanitized authored fixtures prepared.
-- [~] Q2: offline translator with strict attribution and truthful incomplete/rejected outcomes prepared.
-- [~] Q3: 98 deterministic offline tests pass; new adapter 106/106 statements and
-      52/52 branch destinations covered; existing sidecar 194 tests + 14 subtests pass.
-      Local implementation/validation prepared; completion gated on Q4 landing.
-- [!] Q4: [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7)
-      OPEN/BLOCKED/REVIEW_REQUIRED; one human approval required, none present.
-      No checks reported (not a CI pass); canonical merge verification pending.
-      No bypass/merge attempted; unmerged Q0–Q4 work is not complete.
-      [Capture replay evidence](results/VT-capture-2026-12-29.md).
+- [x] Q0: canonical default `master` verified; isolated worktree; fork-only `162ebfd` and existing worktrees preserved.
+- [x] Q1: [capture contract/runbook](experiments/virtual-transports/capture-runbook.md) and sanitized authored fixtures landed; normalized JSON only, arbitrary raw Linux parsing unsupported.
+- [x] Q2: offline translator with strict attribution and truthful incomplete/rejected outcomes landed.
+- [x] Q3: canonical merged tree rerun: 98 offline tests; adapter 106/106 statements and
+      52/52 branch destinations; all production modules 288/288 statements and 106/106 branches.
+      Existing sidecar 194 tests + 14 subtests pass. No new executable logic.
+- [x] Q4: [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7)
+      merged by `c03rad0r` at 2026-12-29T19:21:18Z; canonical inclusion verified at
+      `ef174bf7878673bdb696dcd275777a33a88d10a5`. No recorded reviews/checks: not a CI or approval claim.
+      Agent did not merge or bypass protections. Historical blocker superseded by
+      [merged-tree verification](results/VT-q-landing-2026-12-29.md);
+      [original capture replay evidence](results/VT-capture-2026-12-29.md) retained.
+- Further raw parsing and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
