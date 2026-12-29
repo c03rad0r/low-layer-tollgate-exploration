@@ -18,7 +18,7 @@ python experiments/virtual-transports/bond_doctor.py experiments/virtual-transpo
 (cd sidecar && python -m pytest -q)
 ```
 
-Exit 0 means valid evidence analyzed, **not acceptance passed**. Exit 2 means invalid schema, JSON, arguments or input I/O. Inspect each gate's PASS/FAIL/INSUFFICIENT, never exit status as a product gate. Unknown schema versions and unknown properties are rejected. There are no live adapters; captured evidence must be sanitized and explicitly translated to v1.
+Exit 0 means valid evidence analyzed, **not acceptance passed**. Exit 2 means invalid schema, JSON, arguments or input I/O. Inspect each gate's PASS/FAIL/INSUFFICIENT, never exit status as a product gate. Unknown schema versions and unknown properties are rejected. There are no live adapters. The [capture-v1 contract/runbook](capture-runbook.md) supplies a bounded offline normalized-JSON translator, not an arbitrary `ss` parser. See the runbook for attribution and full-v1-context requirements.
 
 ## Contract and identity
 
