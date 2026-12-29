@@ -1,6 +1,18 @@
 # Low-layer TollGate experiments
 
-Status: P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6), canonical `master` verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`. Q0–Q4 bounded offline capture milestone landed in [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7); canonical `master` inclusion verified at `ef174bf7878673bdb696dcd275777a33a88d10a5`. [Merged-tree verification](results/VT-q-landing-2026-12-29.md): 98 offline tests, 100% production line/branch coverage, sidecar 194 tests + 14 subtests. No recorded GitHub reviews/checks; this is not a CI or approval claim. Supported input remains normalized JSON; arbitrary raw Linux parsing and further availability/outage analysis are deferred. VT-01, VT-02 and VT-03 physical acceptance **NOT RUN**, blocked on bench readiness. See [capture replay evidence](results/VT-capture-2026-12-29.md) and [runbook](experiments/virtual-transports/capture-runbook.md). Companion decision (unchanged): `docs/0025-priced-virtual-transports.md`. This tracker is submitted as `EXPERIMENTS.md` for the canonical default branch of `c03rad0r/low-layer-tollgate-exploration`, linked from `CHECKLIST.md` and `ROADMAP.md`, with the companion ADR at `docs/0025-priced-virtual-transports.md` (number verified free at canonical base `92a1329`). This tracker does not supersede existing experiment IDs or results. Use `VT-*` IDs for new evidence in `results/<id>-<date>.md`; save raw evidence before interpretation.
+Status: P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6), canonical `master` verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`. Q0–Q4 bounded offline capture milestone landed in [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7); canonical `master` inclusion verified at `ef174bf7878673bdb696dcd275777a33a88d10a5`. [Merged-tree verification](results/VT-q-landing-2026-12-29.md): 98 offline tests, 100% production line/branch coverage, sidecar 194 tests + 14 subtests. No recorded GitHub reviews/checks; this is not a CI or approval claim. R1 now adds a bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md) for pinned route-get/iperf JSON with independently supplied normalized socket observations ([semantic revalidation](results/VT-r1-2026-12-29.md): 156 tests, importer 94/94 executable lines and 32/32 branch destinations; route lookup is prediction only, not egress proof). Human `c03rad0r` merged R1 PR9 at `ab216b12b74dd0876d07666526784e4665dc097f`, including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`; parent canonical verification passed 156 tests with 382/382 statements and 138/138 branches ([integration evidence](results/VT-r3-2026-12-29.md)). No recorded reviews; no approval/CI claim. Arbitrary ss/Linux parsing and further availability/outage analysis remain deferred. VT-01, VT-02 and VT-03 physical acceptance **NOT RUN**, blocked on bench readiness. See [capture replay evidence](results/VT-capture-2026-12-29.md) and [runbook](experiments/virtual-transports/capture-runbook.md). Companion decision (unchanged): `docs/0025-priced-virtual-transports.md`. This tracker is submitted as `EXPERIMENTS.md` for the canonical default branch of `c03rad0r/low-layer-tollgate-exploration`, linked from `CHECKLIST.md` and `ROADMAP.md`, with the companion ADR at `docs/0025-priced-virtual-transports.md` (number verified free at canonical base `92a1329`). This tracker does not supersede existing experiment IDs or results. Use `VT-*` IDs for new evidence in `results/<id>-<date>.md`; save raw evidence before interpretation.
+
+## R3 — additive synthetic availability replay (local, pending review)
+
+Implemented the separate [availability-v1 replay](experiments/virtual-transports/availability-replay.md):
+service-window and observed-only fractions, unknown time, censored outage durations,
+sustained recovery, declared independent/correlated faults, single-leg/static-backup
+comparisons and failed/zero-delivery cases. [Evidence](results/VT-r3-2026-12-29.md)
+records exact outputs: after integrating landed R1, 178 offline tests and 100%
+production coverage (473/473 statements, 186/186 branches); R3 new logic 91/91,
+48/48. This supersedes the availability deferral above only for synthetic R3 replay;
+evidence-v1 stays unchanged. No SLA, live operation or bench acceptance. Normal
+review/merge and canonical verification remain outstanding; other R slices unchanged.
 
 ## Architecture decision
 
@@ -102,3 +114,16 @@ live pricing remain unchecked; no automatic promotion from simulation.
 - Existing module notes: `docs/Q1-FIPS-OVER-BONDING-PROVEN.md`, `docs/FIPS-OVER-MPTCP-PROVEN.md`, `docs/MPTCP-COST-AWARE-STEERING.md`, `docs/MULTI-WAN-DATAPATH.md`. Q1 measured FIPS subflows but its throughput figures were from iperf: 28.9 wired-only, 4.12 satellite-only, 14.3 bonded Mbit/s (medians); this was not a paid benchmark.
 - PR references to recheck before execution: basic-go #927, #969, #1123–1127, #1254, #1305, #1336 and dormant carrier #1363/#1365/#1366/#1371. Do not treat proposals or dormant scaffolding as deployed.
 - FIPS `docs/reference/control-socket.md`, MMP/forwarding sources at the tested SHA; Hermes orchestration README bond topology and current Grafana topology exporter; PRTA for deployable router acceptance. Keep lab results separate from production/hardware readiness, and keep protocol proposals in `OpenTollGate/tollgate` only.
+
+## VT R2 — bench preparation (2026-12-29)
+
+R2 is implemented and locally replayed, pending human review/merge/default-branch
+verification. [Runbook](experiments/virtual-transports/bench-runbook.md) and
+[manifest](experiments/virtual-transports/bench-manifest.json) prepare four VT-01
+modes across symmetric/asymmetric/shared profiles, directions and one/four streams.
+The deterministic file-only CLI emits 960 paired speed runs and 240 separate fault
+trials; these are schedules, not observations. Capability checks remain NOT RUN.
+[Raw evidence and coverage](results/VT-r2-2026-12-29.md): 111 offline tests,
+323/323 total statements and 112/112 branch destinations; R2 new logic 35/35 and
+6/6. Sidecar: 194 tests + 14 subtests. No live operations, CI or hardware pass,
+no assertion about other R slices. Human review remains required.

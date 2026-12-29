@@ -48,6 +48,14 @@ Economics reconciles fixed quote revision/direction/scope, control allowance, in
 
 Headroom = estimated usable capacity minus carried load; utilization = carried/capacity; payload efficiency = delivered/wire. Units and method/age remain in the manifest. Unknown/stale/zero capacity means unknown ratios, not spare capacity. Negative headroom is retained. Idle traffic is not a capacity estimate. Shared bottlenecks, reserve and correlated failure require joint calibration; no discount or promotion is inferred.
 
+## Additive R3 synthetic availability replay
+
+The separate [availability-v1 contract and CLI](availability-replay.md) now calculate
+service-window/observed availability, unknown time, outage durations, sustained
+recovery and matched single/static-backup contrasts from synthetic time series.
+This addresses the synthetic portion of the v1 limitation above without changing
+v1, its gates, or its requirement for bench validation. No SLA is inferred.
+
 ## Bounded export and offline Grafana
 
 `--metrics` emits latest manifest sample per direction/mode, with only fixture (`synthetic|sanitized`), direction, mode and leg (`a|b|aggregate`) labels. At most 48 label tuples; no run IDs, targets, sessions, addresses, quotes or tokens. Do not mix multiple profiles into a scrape: latest manifest sample wins explicitly, and dashboards are not the analysis source. Goodput/latency/spend/headroom omit unavailable samples; availability gauges preserve absence rather than converting it to zero. Counter progress is omitted on reset/unknown evidence. Metrics are gauges for a replay sample, not cumulative counters or a live loss estimator.
