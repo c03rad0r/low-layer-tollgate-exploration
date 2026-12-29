@@ -21,8 +21,14 @@ to the bottom with a date.
       [merged-tree verification](results/VT-q-landing-2026-12-29.md);
       [original capture replay evidence](results/VT-capture-2026-12-29.md) retained.
 - [x] R1 (after Q0–Q4): bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md), pinned route-get/iperf JSON only; independently supplied socket observations, no generic ss parsing. [Semantic revalidation](results/VT-r1-2026-12-29.md): 156 tests; importer 94/94 executable lines and 32/32 branch destinations; sidecar 194 + 14 subtests. Route lookup is prediction only; independent per-flow observations required.
-- [ ] R1 landing: [PR #9](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/9) pending normal independent human review/check gates; **not landed**. No reviews or check runs recorded at submission; `CLEAN` is not approval. No self-approval/bypass.
-- Further raw profiles and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
+- [x] R1 landing: human `c03rad0r` merged [PR #9](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/9) at `ab216b12b74dd0876d07666526784e4665dc097f`, including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`. Parent canonical verification: 156 tests, 382/382 statements and 138/138 branches. No recorded reviews; no approval/CI claim. [Integration evidence](results/VT-r3-2026-12-29.md).
+- Further raw parsing and availability/outage analysis were deferred within Q0–Q4.
+- [x] R3 implemented locally: additive synthetic availability/outage replay, unknown time,
+      sustained recovery, independent/common faults and static-backup comparisons.
+      [Updated evidence](results/VT-r3-2026-12-29.md): combined R1 + R3 178 offline tests,
+      473/473 production statements and 186/186 branches; new R3 logic 91/91 and 48/48.
+      Existing sidecar 194 tests + 14 subtests. PR11 pending normal review/merge/default
+      verification; no SLA or hardware pass.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.

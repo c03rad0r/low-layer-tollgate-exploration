@@ -12,7 +12,9 @@ FIPS retains next-hop routing. Earlier price-in-link-cost experiments are histor
 not the adopted baseline. The [offline replay tool](experiments/virtual-transports/README.md)
 and Q0–Q4 are landed (see CHECKLIST). R1 [saved-source parsing](experiments/virtual-transports/raw-import-runbook.md)
 adds only pinned route-get/iperf JSON with independent normalized socket observations;
-R1 is pending normal human review/check gates and canonical-default verification, **not landed**.
+R1 landed by human merge of PR9 at `ab216b12b74dd0876d07666526784e4665dc097f`,
+including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`; parent canonical validation passed
+156 tests, 382/382 statements and 138/138 branches. No recorded reviews; no approval/CI claim.
 [Semantic revalidation](results/VT-r1-2026-12-29.md): 156 offline tests,
 importer 94/94 executable lines and 32/32 branch destinations. Route lookup is
 prediction only; per-flow egress/progress needs independent observations.
@@ -20,6 +22,17 @@ This is not physical validation.
 B1 requires authorized bench readiness;
 no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
 kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
+
+### R3 synthetic availability slice (2026-12-29)
+
+Additive [availability replay](experiments/virtual-transports/availability-replay.md)
+is implemented locally with strict synthetic contract, full/observed denominators,
+unknown time and sustained/censored outage recovery. Single/static-backup and
+independent/common-failure fixtures are compared without an SLA or combined speed
+claim. [Updated evidence](results/VT-r3-2026-12-29.md): combined R1 + R3 178 offline
+tests, 473/473 production statements and 186/186 branch destinations; R3 new
+executable logic 91/91 lines and 48/48 branch destinations. Pending normal review/merge and
+canonical verification. Bench gates and other R slices remain unchanged.
 
 ## Phase 0 — Seams (1 week)
 
