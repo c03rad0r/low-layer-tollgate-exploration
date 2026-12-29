@@ -61,4 +61,9 @@ receiver summaries, stale and directional mismatches are tested. Exact alignment
 is required; no timestamp correlation or duration rounding is guessed.
 
 Human review/check gates remain required before landing. Local coverage is not CI,
-review approval or merge evidence. See CHECKLIST/PR for pending status.
+review approval or merge evidence. PR #9 is OPEN; GitHub reported `CLEAN`, empty
+reviews/reviewDecision/reviewRequests/statusCheckRollup at submission. Exact blocker:
+no independent human approval and no recorded check runs; CLEAN is not authorization
+to merge. No self-approval/bypass attempted. Canonical ls-remote still reports master
+`7e41237dbc14d5c12c82a96a834972257ea58378`, not this branch. **Not landed**.
+PR: https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/9

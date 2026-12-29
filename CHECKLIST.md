@@ -21,7 +21,7 @@ to the bottom with a date.
       [merged-tree verification](results/VT-q-landing-2026-12-29.md);
       [original capture replay evidence](results/VT-capture-2026-12-29.md) retained.
 - [x] R1 (after Q0–Q4): bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md), pinned route-get/iperf JSON only; independently supplied socket observations, no generic ss parsing. [Local evidence](results/VT-raw-import-2026-12-29.md): 148 tests, 100% line/branch coverage; sidecar 194 + 14 subtests.
-- [ ] R1 landing: scoped PR pending normal human review/check gates; **not landed**. No self-approval/bypass.
+- [ ] R1 landing: [PR #9](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/9) pending normal independent human review/check gates; **not landed**. No reviews or check runs recorded at submission; `CLEAN` is not approval. No self-approval/bypass.
 - Further raw profiles and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
