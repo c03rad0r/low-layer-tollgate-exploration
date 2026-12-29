@@ -33,6 +33,16 @@ to the bottom with a date.
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
 
+## R4 — VT-06 synthetic tariff replay (2026-12-29)
+
+- [x] Local implementation/tests: finite fixed versus bounded published spare-capacity
+      discounts; immutable accepted quotes; budget, latency, floor and reserve caps.
+      [Evidence](results/VT-r4-2026-12-29.md) recorded before this summary.
+      New module 91/91 executable statements and 34/34 branch destinations (100% each);
+      125 offline tests; existing sidecar 194 tests + 14 subtests pass.
+- [ ] Human review, merge and canonical-default verification of R4 (not self-approved).
+- Hardware calibration/live pricing/payments remain **NOT RUN**; no R1/R2/R3/R5 completion claim.
+
 ## Phase 0 — seams
 
 - [x] Create repo, `AGENTS.md`, docs skeleton

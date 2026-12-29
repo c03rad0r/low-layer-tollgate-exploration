@@ -1,0 +1,33 @@
+{
+  "schema_version": "vt-tariff-v1",
+  "synthetic": true,
+  "budget_msat": 5000,
+  "max_latency_ms": 60,
+  "legs": {
+    "a": {"price": 10, "floor": 6, "discount_bps": 5000},
+    "b": {"price": 20, "floor": 10, "discount_bps": 2500}
+  },
+  "ticks": [
+    {"quote_id": "idle", "demand_bytes": 0, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "normal", "demand_bytes": 80, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "failure", "demand_bytes": 80, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": true, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "shared", "demand_bytes": 80, "shared": {"capacity": 50, "fresh": true, "background": 10, "reserve": 20}, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "normal", "demand_bytes": 80, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 95, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "stale", "demand_bytes": 80, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": false, "background": 0, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": null, "fresh": true, "background": 0, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}},
+    {"quote_id": "normal", "demand_bytes": 80, "shared": null, "samples": {
+      "a": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100},
+      "b": {"capacity": 100, "fresh": true, "background": 10, "reserve": 20, "failed": false, "latency_base_ms": 10, "latency_slope_ms": 100}}}
+  ]
+}
