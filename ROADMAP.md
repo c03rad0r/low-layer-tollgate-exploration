@@ -179,3 +179,14 @@ the module; 802.1X / OWE / per-client VLAN evaluated as the stronger option.
 
 **Exit:** unauthorised MACs cannot put `0x2121` frames on the link at line
 rate, and the doc says plainly that this is rate control, not authorisation.
+
+## VT R2 — bench preparation (2026-12-29)
+
+Local R2 preparation/replay is implemented; human review, merge and canonical
+verification are still required. [Runbook](experiments/virtual-transports/bench-runbook.md)
+freezes comparison order, workloads, profile/direction cells, evidence names,
+faults and stop/cleanup gates without any target execution.
+[Evidence](results/VT-r2-2026-12-29.md) records 111 offline tests and 100% new
+line/branch coverage (35/35 statements, 6/6 branch destinations), plus the existing
+sidecar suite. Hardware/paid VT-01 acceptance remains NOT RUN and separately gated;
+no other R slice or production readiness is claimed.

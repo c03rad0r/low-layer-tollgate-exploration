@@ -90,3 +90,16 @@ Use FIPS control-socket `show_peers` (MMP and effective depth), `show_links`, `s
 - Existing module notes: `docs/Q1-FIPS-OVER-BONDING-PROVEN.md`, `docs/FIPS-OVER-MPTCP-PROVEN.md`, `docs/MPTCP-COST-AWARE-STEERING.md`, `docs/MULTI-WAN-DATAPATH.md`. Q1 measured FIPS subflows but its throughput figures were from iperf: 28.9 wired-only, 4.12 satellite-only, 14.3 bonded Mbit/s (medians); this was not a paid benchmark.
 - PR references to recheck before execution: basic-go #927, #969, #1123–1127, #1254, #1305, #1336 and dormant carrier #1363/#1365/#1366/#1371. Do not treat proposals or dormant scaffolding as deployed.
 - FIPS `docs/reference/control-socket.md`, MMP/forwarding sources at the tested SHA; Hermes orchestration README bond topology and current Grafana topology exporter; PRTA for deployable router acceptance. Keep lab results separate from production/hardware readiness, and keep protocol proposals in `OpenTollGate/tollgate` only.
+
+## VT R2 — bench preparation (2026-12-29)
+
+R2 is implemented and locally replayed, pending human review/merge/default-branch
+verification. [Runbook](experiments/virtual-transports/bench-runbook.md) and
+[manifest](experiments/virtual-transports/bench-manifest.json) prepare four VT-01
+modes across symmetric/asymmetric/shared profiles, directions and one/four streams.
+The deterministic file-only CLI emits 960 paired speed runs and 240 separate fault
+trials; these are schedules, not observations. Capability checks remain NOT RUN.
+[Raw evidence and coverage](results/VT-r2-2026-12-29.md): 111 offline tests,
+323/323 total statements and 112/112 branch destinations; R2 new logic 35/35 and
+6/6. Sidecar: 194 tests + 14 subtests. No live operations, CI or hardware pass,
+no assertion about other R slices. Human review remains required.
