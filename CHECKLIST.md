@@ -20,7 +20,9 @@ to the bottom with a date.
       Agent did not merge or bypass protections. Historical blocker superseded by
       [merged-tree verification](results/VT-q-landing-2026-12-29.md);
       [original capture replay evidence](results/VT-capture-2026-12-29.md) retained.
-- Further raw parsing and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
+- [x] R1 (after Q0–Q4): bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md), pinned route-get/iperf JSON only; independently supplied socket observations, no generic ss parsing. [Local evidence](results/VT-raw-import-2026-12-29.md): 148 tests, 100% line/branch coverage; sidecar 194 + 14 subtests.
+- [ ] R1 landing: scoped PR pending normal human review/check gates; **not landed**. No self-approval/bypass.
+- Further raw profiles and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
