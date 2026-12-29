@@ -106,3 +106,26 @@ socket and receiver fields. The CLI reports a digest of the exact input bytes.
 VT-01, VT-02 and VT-03: **NOT RUN**. No fleet/hardware/network capture,
 payments, deployments or FIPS changes. Q4 remains pending review/checks and
 canonical merge verification; open PR is not completion.
+
+## Q4 landing gate readback
+
+PR: https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7
+Initial implementation commit: `f6d28150bc9edf02c1215540d0066cb7f18834f4`.
+This follow-up records the gate; final PR head is available in Git/PR metadata.
+
+```text
+$ gh pr view 7 --repo c03rad0r/low-layer-tollgate-exploration --json url,state,headRefOid,baseRefName,reviewDecision,reviews,statusCheckRollup,mergeStateStatus,mergeable,mergeCommit
+{"baseRefName":"master","headRefOid":"f6d28150bc9edf02c1215540d0066cb7f18834f4","mergeCommit":null,"mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","reviewDecision":"REVIEW_REQUIRED","reviews":[],"state":"OPEN","statusCheckRollup":[],"url":"https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7"}
+$ gh pr checks 7 --repo c03rad0r/low-layer-tollgate-exploration
+no checks reported on the 'vt-offline-capture-q0-q4' branch
+exit 1
+$ git ls-remote origin HEAD refs/heads/master refs/heads/vt-offline-capture-q0-q4
+5c6ef355d8444b0e09047a0443ae5bae05098887 HEAD
+5c6ef355d8444b0e09047a0443ae5bae05098887 refs/heads/master
+f6d28150bc9edf02c1215540d0066cb7f18834f4 refs/heads/vt-offline-capture-q0-q4
+```
+
+**STOP: one human approving review required; no reviews present.** No checks are
+reported, which is not a CI pass. No merge attempted, no admin override, no
+protection change. Canonical default remains PR #6 merge, not this implementation.
+Q0–Q3 prepared and locally verified; Q4 blocked and Q0–Q4 not complete.

@@ -14,7 +14,10 @@ to the bottom with a date.
 - [~] Q3: 98 deterministic offline tests pass; new adapter 106/106 statements and
       52/52 branch destinations covered; existing sidecar 194 tests + 14 subtests pass.
       Local implementation/validation prepared; completion gated on Q4 landing.
-- [!] Q4: normal human review/checks and canonical merge verification pending; unmerged work is not complete.
+- [!] Q4: [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7)
+      OPEN/BLOCKED/REVIEW_REQUIRED; one human approval required, none present.
+      No checks reported (not a CI pass); canonical merge verification pending.
+      No bypass/merge attempted; unmerged Q0–Q4 work is not complete.
       [Capture replay evidence](results/VT-capture-2026-12-29.md).
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
