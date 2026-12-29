@@ -3,13 +3,24 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
-## Priced virtual transports — offline review (2026-12-29)
+## Priced virtual transports — offline capture review (2026-12-29)
 
-- [~] P0–P4: [experiment tracker](EXPERIMENTS.md), [ADR](docs/0025-priced-virtual-transports.md),
-      [portable schema/read-only doctor/fixtures/dashboard](experiments/virtual-transports/README.md).
-      Offline tests pass; do not mark complete until canonical merge verified.
-- [!] P5: required human review/approval and canonical-default merge verification pending.
-- [!] B1: physical bench/PRTA acceptance, payments, fleet Grafana deployment and automatic steering not performed.
+- [x] P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6),
+      canonical master verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`.
+      [Recorded local evidence](results/VT-offline-2026-12-29.md) is not hardware acceptance.
+- [~] Q0: fresh canonical-base isolated worktree; preserve fork-only `162ebfd` and existing offline worktree.
+- [~] Q1: [capture contract/runbook](experiments/virtual-transports/capture-runbook.md) and sanitized authored fixtures prepared.
+- [~] Q2: offline translator with strict attribution and truthful incomplete/rejected outcomes prepared.
+- [~] Q3: 98 deterministic offline tests pass; new adapter 106/106 statements and
+      52/52 branch destinations covered; existing sidecar 194 tests + 14 subtests pass.
+      Local implementation/validation prepared; completion gated on Q4 landing.
+- [!] Q4: [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7)
+      OPEN/BLOCKED/REVIEW_REQUIRED; one human approval required, none present.
+      No checks reported (not a CI pass); canonical merge verification pending.
+      No bypass/merge attempted; unmerged Q0–Q4 work is not complete.
+      [Capture replay evidence](results/VT-capture-2026-12-29.md).
+- [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
+      fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
 
 ## Phase 0 — seams

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "provenance": {
+    "kernel": "synthetic Linux; no kernel observation performed",
+    "ss": "synthetic iproute2 ss semantics; no command executed",
+    "ip": "synthetic iproute2 ip semantics; no command executed",
+    "benchmark": "synthetic direction-scoped receiver delivery and loaded p95 RTT; not a benchmark run",
+    "association_method": "synthetic sanitized socket and subflow labels on one aligned monotonic clock; payload counters model unique acknowledged forward bytes, not interface totals or a claim that ss alone supplies them",
+    "parser_profile": "linux-normalized-v1",
+    "raw_sources": [
+      {
+        "source": "ss",
+        "command": "ss -tinM",
+        "version": "synthetic iproute2 example; not executed",
+        "output": "SYNTHETIC SANITIZED EXCERPT: ESTAB socket=synthetic-socket-1 subflows=synthetic-flow-a,synthetic-flow-b; not literal ss syntax or payload accounting proof"
+      },
+      {
+        "source": "ip",
+        "command": "ip -j route get <sanitized-peer>",
+        "version": "synthetic iproute2 example; not executed",
+        "output": "SYNTHETIC SANITIZED EXCERPT: [{\"dev\":\"device-a\"}]; illustrative route lookup only"
+      },
+      {
+        "source": "benchmark",
+        "command": "<benchmark> --version; read previously archived direction-scoped report",
+        "version": "synthetic benchmark example; not executed",
+        "output": "SYNTHETIC SANITIZED EXCERPT: delivered_bytes=2000000 loaded_p95_rtt_ms=12 interval_s=100..110 direction=forward"
+      }
+    ]
+  },
+  "direction": "forward",
+  "socket_id": "synthetic-socket-1",
+  "start_s": 100,
+  "end_s": 110,
+  "expected_route": "device-a",
+  "route": {
+    "socket_id": "synthetic-socket-1",
+    "direction": "forward",
+    "start_s": 100,
+    "end_s": 110,
+    "device": "device-a"
+  },
+  "socket": {
+    "socket_id": "synthetic-socket-1",
+    "direction": "forward",
+    "start_s": 100,
+    "end_s": 110,
+    "negotiated": true,
+    "fallback": false
+  },
+  "flows": [
+    {
+      "id": "synthetic-flow-a",
+      "parent_socket": "synthetic-socket-1",
+      "direction": "forward",
+      "start_s": 100,
+      "end_s": 110,
+      "leg": "a",
+      "expected_device": "device-a",
+      "device": "device-a",
+      "expected_address_class": "sanitized-a",
+      "address_class": "sanitized-a",
+      "role": "active",
+      "state": "ESTAB",
+      "start_bytes": 1000,
+      "end_bytes": 1001000,
+      "reset": false
+    },
+    {
+      "id": "synthetic-flow-b",
+      "parent_socket": "unrelated-socket",
+      "direction": "forward",
+      "start_s": 100,
+      "end_s": 110,
+      "leg": "b",
+      "expected_device": "device-b",
+      "device": "device-b",
+      "expected_address_class": "sanitized-b",
+      "address_class": "sanitized-b",
+      "role": "active",
+      "state": "ESTAB",
+      "start_bytes": 2000,
+      "end_bytes": 1002000,
+      "reset": false
+    }
+  ],
+  "benchmark": {
+    "socket_id": "synthetic-socket-1",
+    "direction": "forward",
+    "start_s": 100,
+    "end_s": 110,
+    "delivered_bytes": 2000000,
+    "loaded_rtt_ms": 12
+  }
+}

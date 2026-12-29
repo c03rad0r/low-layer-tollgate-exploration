@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tollgate:virtual-transport-capture:1",
+  "title": "Normalized Linux capture v1",
+  "description": "Offline normalized input, not literal ss/ip output or proof of a real capture. Supplied fixtures are wholly synthetic and sanitized. Identity, direction, time alignment and counter scope require producer verification beyond schema validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "provenance", "direction", "socket_id", "start_s", "end_s", "expected_route", "route", "socket", "flows", "benchmark"],
+  "properties": {
+    "version": {"type": "integer", "const": 1, "description": "Normalized contract version; never infer or upgrade unknown versions."},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "description": "Sanitized tool/version and interpretation provenance. Counter semantics and association must be documented; ss alone cannot guarantee useful direction-specific payload accounting.",
+      "required": ["kernel", "ss", "ip", "benchmark", "association_method", "parser_profile"],
+      "properties": {
+        "parser_profile": {"enum": ["linux-normalized-v1"], "description": "Explicit normalized input profile; this contract is not a universal parser for arbitrary ss output."},
+        "raw_sources": {
+          "type": "array", "minItems": 0, "maxItems": 16,
+          "description": "Optional sanitized source excerpts. Synthetic fixture excerpts are invented examples, never actual local capture. Private original artifacts remain separately archived and hashed.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["source", "command", "version", "output"],
+            "properties": {
+              "source": {"$ref": "#/$defs/label"},
+              "command": {"type": "string", "minLength": 1, "maxLength": 2048},
+              "version": {"$ref": "#/$defs/provenanceText"},
+              "output": {"type": "string", "minLength": 1, "maxLength": 16384}
+            }
+          }
+        },
+        "kernel": {"$ref": "#/$defs/provenanceText"},
+        "ss": {"$ref": "#/$defs/provenanceText"},
+        "ip": {"$ref": "#/$defs/provenanceText"},
+        "benchmark": {"$ref": "#/$defs/provenanceText"},
+        "association_method": {"$ref": "#/$defs/provenanceText"}
+      }
+    },
+    "direction": {"$ref": "#/$defs/direction"},
+    "socket_id": {"$ref": "#/$defs/label", "description": "Sanitized stable identity of the actual benchmark socket, not an arbitrary matching connection."},
+    "start_s": {"$ref": "#/$defs/time"},
+    "end_s": {"$ref": "#/$defs/time"},
+    "expected_route": {"$ref": "#/$defs/label", "description": "Expected sanitized route device label, compared with route.device."},
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "description": "Observed read-only route lookup associated with this socket, direction and interval; not proof of actual packet egress by itself.",
+      "required": ["socket_id", "direction", "start_s", "end_s", "device"],
+      "properties": {
+        "socket_id": {"$ref": "#/$defs/label"}, "direction": {"$ref": "#/$defs/direction"},
+        "start_s": {"$ref": "#/$defs/time"}, "end_s": {"$ref": "#/$defs/time"},
+        "device": {"$ref": "#/$defs/label"}
+      }
+    },
+    "socket": {
+      "type": "object", "additionalProperties": false,
+      "description": "Negotiation and fallback observations for the actual benchmark socket. Negotiation alone does not demonstrate useful multipath.",
+      "required": ["socket_id", "direction", "start_s", "end_s", "negotiated", "fallback"],
+      "properties": {
+        "socket_id": {"$ref": "#/$defs/label"}, "direction": {"$ref": "#/$defs/direction"},
+        "start_s": {"$ref": "#/$defs/time"}, "end_s": {"$ref": "#/$defs/time"},
+        "negotiated": {"type": "boolean"}, "fallback": {"type": "boolean"}
+      }
+    },
+    "flows": {
+      "type": "array", "minItems": 0, "maxItems": 2,
+      "description": "At most two subflow observations. Duplicated identities or legs are deliberately representable for semantic rejection; array position is not identity.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "parent_socket", "direction", "start_s", "end_s", "leg", "expected_device", "device", "expected_address_class", "address_class", "role", "state", "start_bytes", "end_bytes", "reset"],
+        "properties": {
+          "id": {"$ref": "#/$defs/label"}, "parent_socket": {"$ref": "#/$defs/label"},
+          "direction": {"$ref": "#/$defs/direction"},
+          "start_s": {"$ref": "#/$defs/time"}, "end_s": {"$ref": "#/$defs/time"},
+          "leg": {"enum": ["a", "b"]},
+          "expected_device": {"$ref": "#/$defs/label"}, "device": {"$ref": "#/$defs/label"},
+          "expected_address_class": {"$ref": "#/$defs/label"}, "address_class": {"$ref": "#/$defs/label"},
+          "role": {"enum": ["active", "backup", "unexpected"]},
+          "state": {"type": "string", "const": "ESTAB"},
+          "start_bytes": {"$ref": "#/$defs/payloadCounter"},
+          "end_bytes": {"$ref": "#/$defs/payloadCounter"},
+          "reset": {"type": "boolean", "description": "True for reset, wrap, socket replacement or counter epoch discontinuity. Never clamp a decreasing delta to zero."}
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "description": "Independently associated benchmark delivery and loaded p95 RTT for this interval and direction; null means unavailable, not zero.",
+      "required": ["socket_id", "direction", "start_s", "end_s", "delivered_bytes", "loaded_rtt_ms"],
+      "properties": {
+        "socket_id": {"$ref": "#/$defs/label"}, "direction": {"$ref": "#/$defs/direction"},
+        "start_s": {"$ref": "#/$defs/time"}, "end_s": {"$ref": "#/$defs/time"},
+        "delivered_bytes": {"$ref": "#/$defs/payloadCounter"},
+        "loaded_rtt_ms": {"type": ["number", "null"], "minimum": 0, "maximum": 86400000, "description": "Loaded p95 RTT in milliseconds, not an idle single-sample ss RTT."}
+      }
+    },
+    "context_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["socket_id", "evidence_sha256"],
+      "description": "Producer attestation binding this benchmark socket to the exact complete context, including workload and accounting/archive provenance. Not authentication.",
+      "properties": {
+        "socket_id": {"$ref": "#/$defs/label"},
+        "evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "evidence_context": {
+      "type": "object",
+      "description": "Optional separately supplied complete evidence-v1 document. Intentionally opaque here: validate against evidence-v1.schema.json separately before handoff. No context is synthesized from socket observations."
+    }
+  },
+  "$defs": {
+    "label": {"type": "string", "minLength": 1, "maxLength": 128, "description": "Sanitized nonempty local label; never a token, credential or raw endpoint identifier."},
+    "provenanceText": {"type": "string", "minLength": 1, "maxLength": 2048, "description": "Bounded sanitized source/version/method description; preserve exact sensitive raw provenance privately."},
+    "direction": {"enum": ["forward", "reverse"], "description": "Forward is declared benchmark originator to receiver; reverse is the opposite payload direction, never inferred by swapping labels."},
+    "time": {"type": "number", "minimum": 0, "maximum": 1000000000000, "description": "Seconds on one declared aligned monotonic clock. Producer must verify end > start and matching observation windows; schema alone cannot compare fields."},
+    "payloadCounter": {"type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991, "description": "Direction-specific useful payload bytes acknowledged at sender or received at receiver, with retransmission/reinjection double counting excluded by a documented method. Not interface aggregates, wire bytes, or arbitrary ss byte fields. Null if unavailable or semantics unverified."}
+  }
+}
