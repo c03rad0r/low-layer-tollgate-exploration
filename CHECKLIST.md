@@ -20,7 +20,12 @@ to the bottom with a date.
       Agent did not merge or bypass protections. Historical blocker superseded by
       [merged-tree verification](results/VT-q-landing-2026-12-29.md);
       [original capture replay evidence](results/VT-capture-2026-12-29.md) retained.
-- Further raw parsing and availability/outage analysis deferred; no additional executable slice within Q0–Q4.
+- Further raw parsing and availability/outage analysis were deferred within Q0–Q4.
+- [x] R3 implemented locally: additive synthetic availability/outage replay, unknown time,
+      sustained recovery, independent/common faults and static-backup comparisons.
+      [Evidence](results/VT-r3-2026-12-29.md): 120 offline tests, new logic 91/91
+      statements and 48/48 branches; existing sidecar 194 tests + 14 subtests.
+      Pending normal review/merge/default verification; no SLA or hardware pass.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.

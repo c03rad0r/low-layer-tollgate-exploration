@@ -2,6 +2,17 @@
 
 Status: P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6), canonical `master` verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`. Q0–Q4 bounded offline capture milestone landed in [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7); canonical `master` inclusion verified at `ef174bf7878673bdb696dcd275777a33a88d10a5`. [Merged-tree verification](results/VT-q-landing-2026-12-29.md): 98 offline tests, 100% production line/branch coverage, sidecar 194 tests + 14 subtests. No recorded GitHub reviews/checks; this is not a CI or approval claim. Supported input remains normalized JSON; arbitrary raw Linux parsing and further availability/outage analysis are deferred. VT-01, VT-02 and VT-03 physical acceptance **NOT RUN**, blocked on bench readiness. See [capture replay evidence](results/VT-capture-2026-12-29.md) and [runbook](experiments/virtual-transports/capture-runbook.md). Companion decision (unchanged): `docs/0025-priced-virtual-transports.md`. This tracker is submitted as `EXPERIMENTS.md` for the canonical default branch of `c03rad0r/low-layer-tollgate-exploration`, linked from `CHECKLIST.md` and `ROADMAP.md`, with the companion ADR at `docs/0025-priced-virtual-transports.md` (number verified free at canonical base `92a1329`). This tracker does not supersede existing experiment IDs or results. Use `VT-*` IDs for new evidence in `results/<id>-<date>.md`; save raw evidence before interpretation.
 
+## R3 — additive synthetic availability replay (local, pending review)
+
+Implemented the separate [availability-v1 replay](experiments/virtual-transports/availability-replay.md):
+service-window and observed-only fractions, unknown time, censored outage durations,
+sustained recovery, declared independent/correlated faults, single-leg/static-backup
+comparisons and failed/zero-delivery cases. [Evidence](results/VT-r3-2026-12-29.md)
+records exact outputs, 120 offline tests and 100% new line/branch coverage (91/91,
+48/48). This supersedes the availability deferral above only for synthetic R3 replay;
+evidence-v1 stays unchanged. No SLA, live operation or bench acceptance. Normal
+review/merge and canonical verification remain outstanding; other R slices unchanged.
+
 ## Architecture decision
 
 **TollGate + local multi-WAN decide how to carry traffic between two endpoints. FIPS decides which peers carry traffic to a destination.** TollGate prices and authorizes transport access; a local controller uses price, health and demand to select or combine legs; FIPS sees an ordinary authenticated adjacency and chooses its own next hops. No global price map, no market router in the forwarding loop, and no price fields in Bloom filters or tree announcements. A bonded adjacency can improve an actual bottleneck, but it does not imply a globally cheapest route or spare capacity at the next hop. The far end must actually terminate the bond; a remote gateway is not automatically equivalent to an arbitrary FIPS next hop. Do not have a virtual edge bootstrap through itself.

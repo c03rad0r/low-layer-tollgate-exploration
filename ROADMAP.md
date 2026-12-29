@@ -15,6 +15,16 @@ approval and canonical-default merge verification. B1 requires authorized bench 
 no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
 kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
 
+### R3 synthetic availability slice (2026-12-29)
+
+Additive [availability replay](experiments/virtual-transports/availability-replay.md)
+is implemented locally with strict synthetic contract, full/observed denominators,
+unknown time and sustained/censored outage recovery. Single/static-backup and
+independent/common-failure fixtures are compared without an SLA or combined speed
+claim. [Evidence](results/VT-r3-2026-12-29.md): 120 offline tests; new executable
+logic 91/91 lines and 48/48 branch destinations. Pending normal review/merge and
+canonical verification. Bench gates and other R slices remain unchanged.
+
 ## Phase 0 — Seams (1 week)
 
 Confirm F1–F4 from the plan, and run the three experiments that can invalidate

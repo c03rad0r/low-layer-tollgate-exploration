@@ -1,0 +1,264 @@
+{
+  "direction": "a-to-b",
+  "fixture": "synthetic",
+  "limitation": "Synthetic replay only. No SLA, physical independence, session continuity or speed gate is inferred.",
+  "scenarios": [
+    {
+      "dependencies": [
+        "common-terminator",
+        "backup-b-authorized"
+      ],
+      "fault_model": "independent",
+      "faults": [
+        {
+          "action": "loss",
+          "at_s": 2,
+          "leg": "a"
+        },
+        {
+          "action": "restore",
+          "at_s": 6,
+          "leg": "a"
+        },
+        {
+          "action": "loss",
+          "at_s": 8,
+          "leg": "b"
+        },
+        {
+          "action": "restore",
+          "at_s": 10,
+          "leg": "b"
+        }
+      ],
+      "id": "independent",
+      "runs": [
+        {
+          "availability_observed_fraction": 0.6,
+          "availability_window_fraction": 0.6,
+          "available_s": 6,
+          "delivered_bytes": 3750000,
+          "mode": "single-a",
+          "observed_s": 10,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": false,
+              "duration_s": 4,
+              "end_s": 6,
+              "recovery_confirmed_s": 8,
+              "start_s": 2
+            }
+          ],
+          "outcome": "completed",
+          "p50_completed_interruption_s": 4.0,
+          "p95_completed_interruption_s": 4.0,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 4,
+          "unknown_s": 0,
+          "zero_delivery": false
+        },
+        {
+          "availability_observed_fraction": 0.8,
+          "availability_window_fraction": 0.8,
+          "available_s": 8,
+          "delivered_bytes": 5000000,
+          "mode": "single-b",
+          "observed_s": 10,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": true,
+              "duration_s": 2,
+              "end_s": 10,
+              "recovery_confirmed_s": null,
+              "start_s": 8
+            }
+          ],
+          "outcome": "completed",
+          "p50_completed_interruption_s": null,
+          "p95_completed_interruption_s": null,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 2,
+          "unknown_s": 0,
+          "zero_delivery": false
+        },
+        {
+          "availability_observed_fraction": 1.0,
+          "availability_window_fraction": 1.0,
+          "available_s": 10,
+          "delivered_bytes": 6250000,
+          "mode": "static-backup",
+          "observed_s": 10,
+          "outage_count": 0,
+          "outages": [],
+          "outcome": "completed",
+          "p50_completed_interruption_s": null,
+          "p95_completed_interruption_s": null,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 0,
+          "unknown_s": 0,
+          "zero_delivery": false
+        }
+      ],
+      "static_backup_minus_single_window_fraction": {
+        "single-a": 0.4,
+        "single-b": 0.2
+      }
+    },
+    {
+      "dependencies": [
+        "common-terminator"
+      ],
+      "fault_model": "correlated",
+      "faults": [
+        {
+          "action": "loss",
+          "at_s": 2,
+          "leg": "common"
+        },
+        {
+          "action": "restore",
+          "at_s": 6,
+          "leg": "common"
+        }
+      ],
+      "id": "common-relay-loss",
+      "runs": [
+        {
+          "availability_observed_fraction": 0.6,
+          "availability_window_fraction": 0.6,
+          "available_s": 6,
+          "delivered_bytes": 3750000,
+          "mode": "single-a",
+          "observed_s": 10,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": false,
+              "duration_s": 4,
+              "end_s": 6,
+              "recovery_confirmed_s": 8,
+              "start_s": 2
+            }
+          ],
+          "outcome": "completed",
+          "p50_completed_interruption_s": 4.0,
+          "p95_completed_interruption_s": 4.0,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 4,
+          "unknown_s": 0,
+          "zero_delivery": false
+        },
+        {
+          "availability_observed_fraction": 0.6,
+          "availability_window_fraction": 0.6,
+          "available_s": 6,
+          "delivered_bytes": 3750000,
+          "mode": "single-b",
+          "observed_s": 10,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": false,
+              "duration_s": 4,
+              "end_s": 6,
+              "recovery_confirmed_s": 8,
+              "start_s": 2
+            }
+          ],
+          "outcome": "completed",
+          "p50_completed_interruption_s": 4.0,
+          "p95_completed_interruption_s": 4.0,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 4,
+          "unknown_s": 0,
+          "zero_delivery": false
+        },
+        {
+          "availability_observed_fraction": 0.6,
+          "availability_window_fraction": 0.6,
+          "available_s": 6,
+          "delivered_bytes": 3750000,
+          "mode": "static-backup",
+          "observed_s": 10,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": false,
+              "duration_s": 4,
+              "end_s": 6,
+              "recovery_confirmed_s": 8,
+              "start_s": 2
+            }
+          ],
+          "outcome": "completed",
+          "p50_completed_interruption_s": 4.0,
+          "p95_completed_interruption_s": 4.0,
+          "service_window_s": 10,
+          "session_survived": true,
+          "unavailable_s": 4,
+          "unknown_s": 0,
+          "zero_delivery": false
+        }
+      ],
+      "static_backup_minus_single_window_fraction": {
+        "single-a": 0.0,
+        "single-b": 0.0
+      }
+    },
+    {
+      "dependencies": [
+        "common-terminator"
+      ],
+      "fault_model": "correlated",
+      "faults": [],
+      "id": "failed-with-unknown",
+      "runs": [
+        {
+          "availability_observed_fraction": 0.0,
+          "availability_window_fraction": 0.0,
+          "available_s": 0,
+          "delivered_bytes": 0,
+          "mode": "bond",
+          "observed_s": 5,
+          "outage_count": 1,
+          "outages": [
+            {
+              "censored": true,
+              "duration_s": 5,
+              "end_s": 5,
+              "recovery_confirmed_s": null,
+              "start_s": 0
+            }
+          ],
+          "outcome": "failed",
+          "p50_completed_interruption_s": null,
+          "p95_completed_interruption_s": null,
+          "service_window_s": 10,
+          "session_survived": false,
+          "unavailable_s": 5,
+          "unknown_s": 5,
+          "zero_delivery": true
+        }
+      ],
+      "static_backup_minus_single_window_fraction": null
+    }
+  ],
+  "thresholds": {
+    "max_latency_ms": 50,
+    "min_rate_mbps": 5,
+    "sustained_recovery_s": 2
+  },
+  "version": 1,
+  "window_s": [
+    0,
+    10
+  ],
+  "workload": "continuous-download"
+}

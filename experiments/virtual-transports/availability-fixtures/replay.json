@@ -1,0 +1,30 @@
+{
+  "version": 1, "fixture": "synthetic", "window_s": [0, 10],
+  "workload": "continuous-download", "direction": "a-to-b",
+  "thresholds": {"min_rate_mbps": 5, "max_latency_ms": 50, "sustained_recovery_s": 2},
+  "scenarios": [
+    {"id": "independent", "fault_model": "independent", "dependencies": ["common-terminator", "backup-b-authorized"],
+     "faults": [{"at_s": 2, "leg": "a", "action": "loss"}, {"at_s": 6, "leg": "a", "action": "restore"}, {"at_s": 8, "leg": "b", "action": "loss"}, {"at_s": 10, "leg": "b", "action": "restore"}],
+     "runs": [
+       {"mode": "single-a", "outcome": "completed", "delivered_bytes": 3750000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 2, "rate_mbps": 5, "latency_ms": 50}, {"start_s": 2, "end_s": 6, "rate_mbps": 0, "latency_ms": 50}, {"start_s": 6, "end_s": 10, "rate_mbps": 5, "latency_ms": 50}]},
+       {"mode": "single-b", "outcome": "completed", "delivered_bytes": 5000000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 8, "rate_mbps": 5, "latency_ms": 50}, {"start_s": 8, "end_s": 10, "rate_mbps": 0, "latency_ms": 50}]},
+       {"mode": "static-backup", "outcome": "completed", "delivered_bytes": 6250000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 10, "rate_mbps": 5, "latency_ms": 50}]}
+     ]},
+    {"id": "common-relay-loss", "fault_model": "correlated", "dependencies": ["common-terminator"],
+     "faults": [{"at_s": 2, "leg": "common", "action": "loss"}, {"at_s": 6, "leg": "common", "action": "restore"}],
+     "runs": [
+       {"mode": "single-a", "outcome": "completed", "delivered_bytes": 3750000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 2, "rate_mbps": 5, "latency_ms": 50}, {"start_s": 2, "end_s": 6, "rate_mbps": 0, "latency_ms": 50}, {"start_s": 6, "end_s": 10, "rate_mbps": 5, "latency_ms": 50}]},
+       {"mode": "single-b", "outcome": "completed", "delivered_bytes": 3750000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 2, "rate_mbps": 5, "latency_ms": 50}, {"start_s": 2, "end_s": 6, "rate_mbps": 0, "latency_ms": 50}, {"start_s": 6, "end_s": 10, "rate_mbps": 5, "latency_ms": 50}]},
+       {"mode": "static-backup", "outcome": "completed", "delivered_bytes": 3750000, "session_survived": true,
+        "samples": [{"start_s": 0, "end_s": 2, "rate_mbps": 5, "latency_ms": 50}, {"start_s": 2, "end_s": 6, "rate_mbps": 0, "latency_ms": 50}, {"start_s": 6, "end_s": 10, "rate_mbps": 5, "latency_ms": 50}]}
+     ]},
+    {"id": "failed-with-unknown", "fault_model": "correlated", "dependencies": ["common-terminator"], "faults": [],
+     "runs": [{"mode": "bond", "outcome": "failed", "delivered_bytes": 0, "session_survived": false,
+               "samples": [{"start_s": 0, "end_s": 5, "rate_mbps": 0, "latency_ms": 50}, {"start_s": 5, "end_s": 10, "rate_mbps": null, "latency_ms": null}]}]}
+  ]
+}
