@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "synthetic", "run_id", "deadline_ms", "ceilings", "sends", "runs"],
+  "properties": {
+    "schema_version": {"const": "vt-datagram-v1"},
+    "synthetic": {"const": true},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "deadline_ms": {"type": "integer", "minimum": 1, "maximum": 3600000},
+    "ceilings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_late", "max_gap_ms", "max_queue_bytes", "max_recovery_ms", "recovery_hold_ms", "max_send_gap_ms"],
+      "properties": {
+        "max_late": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "max_gap_ms": {"$ref": "#/$defs/time"},
+        "max_queue_bytes": {"type": "integer", "minimum": 0, "maximum": 1000000000},
+        "max_recovery_ms": {"$ref": "#/$defs/time"},
+        "recovery_hold_ms": {"type": "integer", "minimum": 1, "maximum": 3600000},
+        "max_send_gap_ms": {"type": "integer", "minimum": 1, "maximum": 3600000}
+      }
+    },
+    "sends": {"type": "array", "minItems": 2, "maxItems": 10000, "items": {
+      "type": "object", "additionalProperties": false, "required": ["seq", "at_ms", "bytes"],
+      "properties": {"seq": {"$ref": "#/$defs/seq"}, "at_ms": {"$ref": "#/$defs/time"}, "bytes": {"type": "integer", "minimum": 1, "maximum": 65507}}
+    }},
+    "runs": {"type": "array", "minItems": 2, "maxItems": 2, "items": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "observed_ms", "arrivals", "queue_samples"],
+      "properties": {
+        "mode": {"enum": ["datagram-baseline", "ordered-stream"]},
+        "observed_ms": {"type": "array", "maxItems": 1000, "items": {"type": "array", "prefixItems": [{"$ref": "#/$defs/time"}, {"$ref": "#/$defs/time"}], "minItems": 2, "maxItems": 2}},
+        "arrivals": {"type": "array", "maxItems": 20000, "items": {
+          "type": "object", "additionalProperties": false, "required": ["seq", "at_ms"],
+          "properties": {"seq": {"$ref": "#/$defs/seq"}, "at_ms": {"$ref": "#/$defs/time"}}
+        }},
+        "queue_samples": {"type": "array", "maxItems": 20000, "items": {
+          "type": "object", "additionalProperties": false, "required": ["at_ms", "bytes"],
+          "properties": {"at_ms": {"$ref": "#/$defs/time"}, "bytes": {"type": "integer", "minimum": 0, "maximum": 1000000000}}
+        }}
+      }
+    }}
+  },
+  "$defs": {
+    "time": {"type": "integer", "minimum": 0, "maximum": 3600000},
+    "seq": {"type": "integer", "minimum": 0, "maximum": 1000000000}
+  }
+}

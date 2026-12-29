@@ -1,0 +1,19 @@
+{
+  "schema_version": "vt-datagram-v1", "synthetic": true, "run_id": "matched-stall",
+  "deadline_ms": 50,
+  "ceilings": {"max_late": 0, "max_gap_ms": 150, "max_queue_bytes": 100, "max_recovery_ms": 250, "recovery_hold_ms": 100, "max_send_gap_ms": 100},
+  "sends": [
+    {"seq": 0, "at_ms": 0, "bytes": 100}, {"seq": 1, "at_ms": 100, "bytes": 100},
+    {"seq": 2, "at_ms": 200, "bytes": 100}, {"seq": 3, "at_ms": 300, "bytes": 100},
+    {"seq": 4, "at_ms": 400, "bytes": 100}, {"seq": 5, "at_ms": 500, "bytes": 100},
+    {"seq": 6, "at_ms": 600, "bytes": 100}
+  ],
+  "runs": [
+    {"mode": "datagram-baseline", "observed_ms": [[0, 650]],
+      "arrivals": [{"seq": 0, "at_ms": 20}, {"seq": 1, "at_ms": 120}, {"seq": 2, "at_ms": 220}, {"seq": 3, "at_ms": 320}, {"seq": 4, "at_ms": 420}, {"seq": 5, "at_ms": 520}, {"seq": 6, "at_ms": 620}],
+      "queue_samples": [{"at_ms": 0, "bytes": 0}, {"at_ms": 650, "bytes": 0}]},
+    {"mode": "ordered-stream", "observed_ms": [[0, 650]],
+      "arrivals": [{"seq": 0, "at_ms": 20}, {"seq": 1, "at_ms": 320}, {"seq": 2, "at_ms": 320}, {"seq": 3, "at_ms": 320}, {"seq": 4, "at_ms": 420}, {"seq": 5, "at_ms": 520}, {"seq": 6, "at_ms": 620}],
+      "queue_samples": []}
+  ]
+}
