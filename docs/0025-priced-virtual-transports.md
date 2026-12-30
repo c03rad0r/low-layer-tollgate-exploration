@@ -1,6 +1,6 @@
 # ADR — Price and bond virtual links below FIPS
 
-**Status:** Baseline selected by the operator; offline implementation submitted for review (not hardware validated). Number verified free on canonical base `92a1329`. Validation: VT-01 through VT-06 in [EXPERIMENTS.md](../EXPERIMENTS.md). This decision sets ownership and scope; it does not claim that a paid physical bond has been validated.
+**Status:** Baseline selected by the operator; offline preparation through S1–S2 [landed](../EXPERIMENTS.md#offline-milestones) (not hardware validated). See [ADR 0026](0026-mesh-vs-radio-service.md) for the separate mesh and radio services. Number verified free on canonical base `92a1329`. Validation: VT-01 through VT-06 in [EXPERIMENTS.md](../EXPERIMENTS.md). This decision sets ownership and scope; it does not claim that a paid physical bond has been validated.
 
 ## Decision
 

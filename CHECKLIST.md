@@ -5,9 +5,13 @@ to the bottom with a date.
 
 ## Mesh transit vs radio frames — proposed, not run
 
-- [ ] Scope the [single-hop comparison](EXPERIMENTS.md#candidate-follow-on--mesh-transit-vs-radio-frame-enforcement-not-run) and pin real frame encodings and budgets.
-- [ ] Compare mesh pause, unpaid store-and-forward, proof-per-frame and prepaid-tab radio gates; record forwarding, delivery, renewal and settlement separately.
-- [ ] Use the single-hop evidence to decide whether to test chained tabs or price-aware bonding separately.
+[Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Planning only, no execution authorization.
+
+- [ ] [RF0](EXPERIMENTS.md#rf0-feasibility-sheet): pin encodings, workload limits and resource budgets; classify fit.
+- [ ] [RF1](EXPERIMENTS.md#rf1-single-relay): compare gates, then tariffs, retry/restart and deferred settlement.
+- [ ] [RF2](EXPERIMENTS.md#rf2-upstream-purchasing): compare direct, pooled and chained purchases through failure and reroute.
+- [ ] [RF3](EXPERIMENTS.md#rf3-local-policy): compare fixed and price-aware eligibility; gate bonding on VT evidence.
+- [ ] VT-04 conditional postage, VT-05 alternate paths and VT-06 measured calibration remain open; see [dependencies](EXPERIMENTS.md#remaining-experiments).
 
 ## Priced virtual transports — offline capture landed (2026-12-29)
 
@@ -29,12 +33,11 @@ to the bottom with a date.
 - [x] R1 (after Q0–Q4): bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md), pinned route-get/iperf JSON only; independently supplied socket observations, no generic ss parsing. [Semantic revalidation](results/VT-r1-2026-12-29.md): 156 tests; importer 94/94 executable lines and 32/32 branch destinations; sidecar 194 + 14 subtests. Route lookup is prediction only; independent per-flow observations required.
 - [x] R1 landing: human `c03rad0r` merged [PR #9](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/9) at `ab216b12b74dd0876d07666526784e4665dc097f`, including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`. Parent canonical verification: 156 tests, 382/382 statements and 138/138 branches. No recorded reviews; no approval/CI claim. [Integration evidence](results/VT-r3-2026-12-29.md).
 - Further raw parsing and availability/outage analysis were deferred within Q0–Q4.
-- [x] R3 implemented locally: additive synthetic availability/outage replay, unknown time,
+- [x] R3 landed (PR #11, `0d7600c`): additive synthetic availability/outage replay, unknown time,
       sustained recovery, independent/common faults and static-backup comparisons.
       [Updated evidence](results/VT-r3-2026-12-29.md): combined R1 + R3 178 offline tests,
       473/473 production statements and 186/186 branches; new R3 logic 91/91 and 48/48.
-      Existing sidecar 194 tests + 14 subtests. PR11 pending normal review/merge/default
-      verification; no SLA or hardware pass.
+      Existing sidecar 194 tests + 14 subtests. No SLA or hardware pass.
 - [!] B1: VT-01, VT-02, VT-03 **NOT RUN**; physical bench/PRTA acceptance, payments,
       fleet Grafana deployment and automatic steering not performed.
 - Fork-only `162ebfd` remains excluded; prior experiments are not superseded.
@@ -46,8 +49,9 @@ to the bottom with a date.
       [Evidence](results/VT-r4-2026-12-29.md) recorded before this summary.
       New module 91/91 executable statements and 34/34 branch destinations (100% each);
       125 offline tests; existing sidecar 194 tests + 14 subtests pass.
-- [ ] Human review, merge and canonical-default verification of R4 (not self-approved).
-- Hardware calibration/live pricing/payments remain **NOT RUN**; no R1/R2/R3/R5 completion claim.
+- [x] R4 merged and verified on master (PR #12, `e06089a`).
+- [x] R5 offline closeout through R4; [landing record](EXPERIMENTS.md#offline-milestones).
+- Hardware calibration/live pricing/payments remain **NOT RUN**.
 
 ## S1–S2 — offline VT-02 preparation (2026-12-29)
 
@@ -58,7 +62,7 @@ to the bottom with a date.
       and deterministic contract/unit/CLI tests. [Raw local evidence](results/VT-s1-s2-2026-12-29.md):
       244 offline tests; new replay 126/126 lines and 62/62 branches (100% each);
       existing sidecar 194 tests + 14 subtests. Not a CI or real transport claim.
-- [ ] S1–S2 normal PR landing and canonical merged-tree verification.
+- [x] S1–S2 landed and verified on canonical master (PR #13, `d1c9b093c9c54580bbd2b52fad7531ffef06986b`).
 - VT-01/02/03 physical work remains **NOT RUN**; no sockets, relay, payment,
   routing, identity or deployed-artifact changes. P/Q/R are not reimplemented.
 
@@ -325,6 +329,6 @@ Result: `results/FIPS-APPLICATION-2026-11-11-account-payment-binding.md`, checkl
       stop/cleanup and capability checklist. [Evidence](results/VT-r2-2026-12-29.md):
       111 offline tests; new logic 35/35 statements and 6/6 branch destinations;
       existing sidecar 194 tests + 14 subtests. No target execution.
-- [ ] R2 human review, merge and canonical-default verification (not self-approved).
+- [x] R2 merged and verified on master (PR #10, `d2f8e91`).
 - [ ] Hardware capability and VT-01 acceptance NOT RUN; bench/authorization gate
-      unchanged. Other R slices are not claimed complete here.
+      unchanged.
