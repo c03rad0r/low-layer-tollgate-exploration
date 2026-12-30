@@ -11,7 +11,8 @@ to the bottom with a date.
 - [!] RF0 physical eligibility: selected established outer encoding, PHY boundary, airtime and device resource measurements missing. No actual radio arm advanced.
 - [x] RF1 justified abstract offline credit oracle: [contract](experiments/radio/rf1-accounting.md), [raw results](results/RF1-2026-12-30.md); 482 tests + 14 subtests, new 137/137 lines and 58/58 branches. Trusted labels/checkpoints/mock settlement only, separate tariffs/TX/reception/settlement.
 - [!] RF1 actual matched RF arms, durable process/power cuts, authenticated recovery/key lifecycle and live settlement costs blocked by unsupported outer profiles/device evidence; NOT RUN.
-- [ ] [RF2](EXPERIMENTS.md#rf2-upstream-purchasing): compare direct, pooled and chained purchases through failure and reroute.
+- [x] RF2 justified offline allocation comparison: direct/pooled/customer tabs, distinct scopes, independent exhaustion and retry/refund obligation; [raw results and limits](results/RF2-2026-12-30.md). 496 tests + 14 subtests, new 63/63 lines and 32/32 branches.
+- [!] RF2 actual purchasing, liability backing, four counters, authenticated quote/header/linkability and physical reroute/recovery blocked on established profiles and actual RF1; no longer chains.
 - [ ] [RF3](EXPERIMENTS.md#rf3-local-policy): compare fixed and price-aware eligibility; gate bonding on VT evidence.
 - [ ] VT-04 conditional postage, VT-05 alternate paths and VT-06 measured calibration remain open; see [dependencies](EXPERIMENTS.md#remaining-experiments).
 

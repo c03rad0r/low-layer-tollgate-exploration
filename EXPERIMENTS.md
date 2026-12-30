@@ -43,6 +43,8 @@ Reject a profile on unauthorized TX, blocked top-up, double grant/spend, unexpla
 
 ## RF2 upstream purchasing
 
+**Justified offline subset:** [allocation oracle and explicit limits](results/RF2-2026-12-30.md). Distinct link scopes, direct/pooled/customer tabs and known health only; not actual purchasing, liability backing or reroute acceptance.
+
 After RF1 reconciliation reuse [05 buyer role](experiments/05-buyer-role/README.md). **RF2a:** Fix A→B→C, forwarding model, load and tariff. Compare sender-funded hops (known sellers/terms), pooled reseller upstream credit and customer-specific chained tabs. Record quote issuer, reservations, risk and refund owner, header bytes and per-hop linkability. Contrast replacing a local header with nested payments requiring advance route knowledge. **RF2b:** Exhaust each balance separately, cut upstream, then reroute. Measure stranded credit, recovery time and downstream service. Reject longer chains if reserves fail, scope is double charged or customer refunds require upstream recovery. A shared mint is not atomic settlement. Consider bounded route quotes only for an explicit end-to-end ceiling; discovery of reachability does not discover prices.
 
 ## RF3 local policy
