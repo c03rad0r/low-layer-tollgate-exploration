@@ -13,7 +13,8 @@ to the bottom with a date.
 - [!] RF1 actual matched RF arms, durable process/power cuts, authenticated recovery/key lifecycle and live settlement costs blocked by unsupported outer profiles/device evidence; NOT RUN.
 - [x] RF2 justified offline allocation comparison: direct/pooled/customer tabs, distinct scopes, independent exhaustion and retry/refund obligation; [raw results and limits](results/RF2-2026-12-30.md). 496 tests + 14 subtests, new 63/63 lines and 32/32 branches.
 - [!] RF2 actual purchasing, liability backing, four counters, authenticated quote/header/linkability and physical reroute/recovery blocked on established profiles and actual RF1; no longer chains.
-- [ ] [RF3](EXPERIMENTS.md#rf3-local-policy): compare fixed and price-aware eligibility; gate bonding on VT evidence.
+- [x] RF3 justified offline trusted quote/cap oracle: [raw results and limits](results/RF3-2026-12-30.md); stale/unknown/exhausted/unauthorized offers, retry ceiling, zero-delivery and predicted/actual cost. 516 tests + 14 subtests, new 59/59 lines and 26/26 branches.
+- [!] RF3 temporal/empirical benefit and RF3b bonding remain blocked by measured RF1 costs and VT-01 directional subflow progress. Fixed policy retained; no steering.
 - [ ] VT-04 conditional postage, VT-05 alternate paths and VT-06 measured calibration remain open; see [dependencies](EXPERIMENTS.md#remaining-experiments).
 
 ## Priced virtual transports — offline capture landed (2026-12-29)
