@@ -19,6 +19,8 @@
 
 ## RF0 feasibility sheet
 
+**Offline classification complete (2026-12-30):** [bounded ledger](experiments/radio/README.md), [raw tests](results/RF0-2026-12-30.md). Operator authorized local synthetic implementation only. Actual radio profiles remain insufficient; physical comparisons NOT RUN. The planning-only statements above apply to live/physical work, not this explicitly authorized offline slice.
+
 No bench required. Produce one row per workload × firmware/PHY version × message type. Cite each source and mark fields estimated, verified by serialization, provisioned, cached or unknown. Unknown is never zero.
 
 - **RF0a — boundaries.** Diagram application → FMP → carrier → physical frame for A (peer transit), and opaque payload → authenticated outer frame → PHY for B (one retransmission). Pin exactly what the radio cap includes. Treat 255 B LR2021 FLRC as an input to verify, not an IP MTU, observed distribution or universal limit. Separate preamble and other outside-cap airtime.
