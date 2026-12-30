@@ -2,7 +2,7 @@
 
 ## Remaining experiments
 
-**2026-12-30 · finite offline subset complete.** [Checklist](CHECKLIST.md) owns status; [roadmap](ROADMAP.md) owns phase exits. [Earlier offline milestones](#offline-milestones) remain complete; [RF/VT offline closeout](results/RF-closeout-2026-12-30.md) records authorized bounded synthetic work and normal merges. Actual RF comparisons and physical VT acceptance are **NOT RUN**. The bench is not ready. No live experiment, hardware, payment or deployment is authorized by this offline work.
+**2026-12-30 · bounded offline subset, with RF1 correction.** [Corrective raw record](results/RF1-matched-correction-2026-12-30.md) closes the previously prose-only unpaid control/mismatched tariff/restart coverage gap; historical closeout is retained, not a blanket completeness claim. [Checklist](CHECKLIST.md) owns status; [roadmap](ROADMAP.md) owns phase exits. [Earlier offline milestones](#offline-milestones) remain complete; [RF/VT offline closeout](results/RF-closeout-2026-12-30.md) records authorized bounded synthetic work and normal merges. Actual RF comparisons and physical VT acceptance are **NOT RUN**. The bench is not ready. No live experiment, hardware, payment or deployment is authorized by this offline work.
 
 | Track | Order and dependency |
 |---|---|
@@ -30,7 +30,7 @@ No bench required. Produce one row per workload × firmware/PHY version × messa
 
 ## RF1 single relay
 
-**Justified offline subset:** [synthetic accounting oracle](experiments/radio/rf1-accounting.md), [raw results](results/RF1-2026-12-30.md). Not a radio gate or durable implementation. Actual RF arms/settlement measurements remain blocked; RF2/RF3 may reuse reconciled arithmetic only.
+**Justified offline subset:** [synthetic accounting oracle and fixed matched replay](experiments/radio/rf1-accounting.md), [original results](results/RF1-2026-12-30.md), [corrective results](results/RF1-matched-correction-2026-12-30.md). Executed unpaid/logical/attempt/airtime control shares 24 events; 24 checkpoints and 276 suffix comparisons per paid tariff. This is schedule-specific accounting coverage, not all RF1 requirements. Not a radio gate or durable implementation. Actual RF arms/settlement measurements remain blocked; RF2/RF3 may reuse reconciled arithmetic only.
 
 Start with approved synthetic/saved trace fixtures, then separately gated test-mint and device validation. Use one active gate at a time; no bonding. Reuse [availability](experiments/virtual-transports/availability-replay.md) and [deadline](experiments/virtual-transports/vt02-decision-runbook.md) definitions where applicable, not tunnel billing fields.
 

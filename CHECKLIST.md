@@ -3,13 +3,14 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
-## Mesh transit vs radio frames — finite offline subset complete; physical NOT RUN
+## Mesh transit vs radio frames — bounded offline subset corrected; physical NOT RUN
 
 [Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Operator authorized local synthetic implementation only. [Combined raw closeout and merge SHAs](results/RF-closeout-2026-12-30.md): 526 tests +14 subtests, new/changed 392/392 lines and 168/168 branches (100% each); combined RF/VT 1117/1117 and 456/456. Logical tariff corrected to acceptance debit, with cancellation refund. No physical/service eligibility or production acceptance.
 
 - [x] RF0 offline classification: [ledger](experiments/radio/README.md), [raw results](results/RF0-2026-12-30.md); 459 tests + 14 subtests, new 47/47 lines and 16/16 branches. Invalid legacy token shape serialized; B1 single-frame NO FIT; actual B0/B2/fragmented profiles INSUFFICIENT, not hardware acceptance.
 - [!] RF0 physical eligibility: selected established outer encoding, PHY boundary, airtime and device resource measurements missing. No actual radio arm advanced.
 - [x] RF1 justified abstract offline credit oracle: [contract](experiments/radio/rf1-accounting.md), [raw results](results/RF1-2026-12-30.md); 482 tests + 14 subtests, new 137/137 lines and 58/58 branches. Trusted labels/checkpoints/mock settlement only, separate tariffs/TX/reception/settlement.
+- [x] RF1 corrective matched file-only replay (2026-12-30): [raw corrective record](results/RF1-matched-correction-2026-12-30.md), executed independent unpaid control and all three tariffs on identical 24 slots. 72 paid checkpoints / 828 suffix comparisons; new 83/83 lines, 38/38 branches; full regression 529 tests +14 subtests, RF/VT 1200/1200 lines and 494/494 branches. Original RF1/closeout records retained; prior completion did not include this matched control or all-tariff checkpoint matrix. No exhaustive transition/durability claim.
 - [!] RF1 actual matched RF arms, durable process/power cuts, authenticated recovery/key lifecycle and live settlement costs blocked by unsupported outer profiles/device evidence; NOT RUN.
 - [x] RF2 justified offline allocation comparison: direct/pooled/customer tabs, distinct scopes, independent exhaustion and retry/refund obligation; [raw results and limits](results/RF2-2026-12-30.md). 496 tests + 14 subtests, new 63/63 lines and 32/32 branches.
 - [!] RF2 actual purchasing, liability backing, four counters, authenticated quote/header/linkability and physical reroute/recovery blocked on established profiles and actual RF1; no longer chains.
