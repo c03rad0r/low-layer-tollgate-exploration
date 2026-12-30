@@ -7,7 +7,8 @@ to the bottom with a date.
 
 [Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Planning only, no execution authorization.
 
-- [ ] [RF0](EXPERIMENTS.md#rf0-feasibility-sheet): pin encodings, workload limits and resource budgets; classify fit.
+- [x] RF0 offline classification: [ledger](experiments/radio/README.md), [raw results](results/RF0-2026-12-30.md); 459 tests + 14 subtests, new 47/47 lines and 16/16 branches. Invalid legacy token shape serialized; B1 single-frame NO FIT; actual B0/B2/fragmented profiles INSUFFICIENT, not hardware acceptance.
+- [!] RF0 physical eligibility: selected established outer encoding, PHY boundary, airtime and device resource measurements missing. No actual radio arm advanced.
 - [ ] [RF1](EXPERIMENTS.md#rf1-single-relay): compare gates, then tariffs, retry/restart and deferred settlement.
 - [ ] [RF2](EXPERIMENTS.md#rf2-upstream-purchasing): compare direct, pooled and chained purchases through failure and reroute.
 - [ ] [RF3](EXPERIMENTS.md#rf3-local-policy): compare fixed and price-aware eligibility; gate bonding on VT evidence.
