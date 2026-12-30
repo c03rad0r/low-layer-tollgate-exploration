@@ -9,7 +9,8 @@ to the bottom with a date.
 
 - [x] RF0 offline classification: [ledger](experiments/radio/README.md), [raw results](results/RF0-2026-12-30.md); 459 tests + 14 subtests, new 47/47 lines and 16/16 branches. Invalid legacy token shape serialized; B1 single-frame NO FIT; actual B0/B2/fragmented profiles INSUFFICIENT, not hardware acceptance.
 - [!] RF0 physical eligibility: selected established outer encoding, PHY boundary, airtime and device resource measurements missing. No actual radio arm advanced.
-- [ ] [RF1](EXPERIMENTS.md#rf1-single-relay): compare gates, then tariffs, retry/restart and deferred settlement.
+- [x] RF1 justified abstract offline credit oracle: [contract](experiments/radio/rf1-accounting.md), [raw results](results/RF1-2026-12-30.md); 482 tests + 14 subtests, new 137/137 lines and 58/58 branches. Trusted labels/checkpoints/mock settlement only, separate tariffs/TX/reception/settlement.
+- [!] RF1 actual matched RF arms, durable process/power cuts, authenticated recovery/key lifecycle and live settlement costs blocked by unsupported outer profiles/device evidence; NOT RUN.
 - [ ] [RF2](EXPERIMENTS.md#rf2-upstream-purchasing): compare direct, pooled and chained purchases through failure and reroute.
 - [ ] [RF3](EXPERIMENTS.md#rf3-local-policy): compare fixed and price-aware eligibility; gate bonding on VT evidence.
 - [ ] VT-04 conditional postage, VT-05 alternate paths and VT-06 measured calibration remain open; see [dependencies](EXPERIMENTS.md#remaining-experiments).
