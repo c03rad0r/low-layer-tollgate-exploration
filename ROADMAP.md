@@ -44,6 +44,14 @@ tests, 473/473 production statements and 186/186 branch destinations; R3 new
 executable logic 91/91 lines and 48/48 branch destinations. Pending normal review/merge and
 canonical verification. Bench gates and other R slices remain unchanged.
 
+## Proposed next comparison — mesh transit vs digital radio frames
+
+1. Check frame and firmware feasibility: complete proof/grant encoding, target packet cap, bounded MCU buffering and storage budget. Use software and test mint first; hardware remains unrun and separately gated.
+2. Compare the existing authenticated FIPS transit pause with FIPS-blind store-and-forward radio admission, testing per-frame proofs and authenticated prepaid tabs against a matched unpaid relay. Keep this distinct from Phase 7's Ethernet MAC gate and from VT bench acceptance.
+3. Reconcile delivered bytes, relay attempts/airtime, credit, deferred settlement and recovery after exhaustion or interruption. Report feasibility and overhead even if the full-proof frame gate fails.
+
+**Exit:** recorded [A/B evidence and accounting](EXPERIMENTS.md#candidate-follow-on--mesh-transit-vs-radio-frame-enforcement-not-run), with an explicit decision on which service each gate can sell. Chained tabs and price-aware bonding are follow-ons; neither is needed for this comparison.
+
 ## Phase 0 — Seams (1 week)
 
 Confirm F1–F4 from the plan, and run the three experiments that can invalidate

@@ -3,6 +3,12 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
+## Mesh transit vs radio frames — proposed, not run
+
+- [ ] Scope the [single-hop comparison](EXPERIMENTS.md#candidate-follow-on--mesh-transit-vs-radio-frame-enforcement-not-run) and pin real frame encodings and budgets.
+- [ ] Compare mesh pause, unpaid store-and-forward, proof-per-frame and prepaid-tab radio gates; record forwarding, delivery, renewal and settlement separately.
+- [ ] Use the single-hop evidence to decide whether to test chained tabs or price-aware bonding separately.
+
 ## Priced virtual transports — offline capture landed (2026-12-29)
 
 - [x] P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6),
