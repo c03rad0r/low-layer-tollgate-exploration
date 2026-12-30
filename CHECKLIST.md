@@ -15,7 +15,8 @@ to the bottom with a date.
 - [!] RF2 actual purchasing, liability backing, four counters, authenticated quote/header/linkability and physical reroute/recovery blocked on established profiles and actual RF1; no longer chains.
 - [x] RF3 justified offline trusted quote/cap oracle: [raw results and limits](results/RF3-2026-12-30.md); stale/unknown/exhausted/unauthorized offers, retry ceiling, zero-delivery and predicted/actual cost. 516 tests + 14 subtests, new 59/59 lines and 26/26 branches.
 - [!] RF3 temporal/empirical benefit and RF3b bonding remain blocked by measured RF1 costs and VT-01 directional subflow progress. Fixed policy retained; no steering.
-- [ ] VT-04 conditional postage, VT-05 alternate paths and VT-06 measured calibration remain open; see [dependencies](EXPERIMENTS.md#remaining-experiments).
+- [x] VT-04 justified synthetic receipt/expiry/mock payout oracle: [raw evidence and remaining VT inspection](results/VT04-2026-12-30.md); 526 tests + 14 subtests, new 84/84 lines and 36/36 branches. Not conditional ecash, cryptographic receipt or path proof.
+- [!] VT-04 actual condition enforcement/controlled chain, VT-05 independent alternate paths and VT-06 measured capacity calibration blocked. P/Q/R/S not duplicated; physical RF/VT NOT RUN.
 
 ## Priced virtual transports — offline capture landed (2026-12-29)
 
