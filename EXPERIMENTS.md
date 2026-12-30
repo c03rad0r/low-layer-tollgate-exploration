@@ -49,6 +49,8 @@ After RF1 reconciliation reuse [05 buyer role](experiments/05-buyer-role/README.
 
 ## RF3 local policy
 
+**Justified offline subset:** [trusted quote/cap oracle and limits](results/RF3-2026-12-30.md). Fixed policy retained; temporal/empirical benefit and bonding prerequisites missing, no live steering.
+
 **RF3a:** With reconciled RF1 costs, compare fixed eligibility against local price-aware selection/shaping. Supply trusted quotes (unit, validity, retry cap), remaining credit, health and measured delivered cost outside frames. Inject stale/unknown offers, exhaustion and flapping. Compare predicted vs actual spend per delivered byte including controls, retries and fragmentation; record switches, goodput and interruptions. Reject unauthorized substitution or cap breach; retain fixed policy absent a predeclared benefit.
 
 **RF3b:** Only after VT-01 proves actual directional subflow progress on compatible IP legs to common endpoints compare single, backup and both active. A non-IP radio is not a subflow. No assumed weighted scheduler, price fields in tree/Bloom/MMP or carrier changes before VT-02. Score speed, continuity and cost independently. Optional application continuity is not an RF gate.
