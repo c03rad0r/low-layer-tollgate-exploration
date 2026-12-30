@@ -2,6 +2,10 @@
 
 **Status:** Baseline selected by the operator; offline preparation through S1–S2 [landed](../EXPERIMENTS.md#offline-milestones) (not hardware validated). See [ADR 0026](0026-mesh-vs-radio-service.md) for the separate mesh and radio services. Number verified free on canonical base `92a1329`. Validation: VT-01 through VT-06 in [EXPERIMENTS.md](../EXPERIMENTS.md). This decision sets ownership and scope; it does not claim that a paid physical bond has been validated.
 
+## Radio adapter boundary
+
+Under [ADR 0027](0027-radio-independent-transport-adapters.md), policy consumes a fresh service offer, supported meter, authorized balance and observed link quality, not radio headers. Reject stale or unsupported offers and unauthorized substitutions. Keep RF attempts or airtime, directional FMP bytes and tunnel bytes separate. A priced link qualifies for MPTCP comparison only with compatible IP paths to common endpoints and evidence of actual directional subflow progress. Do not change FIPS identity or routing.
+
 ## Decision
 
 TollGate advertises, prices, authorizes and meters a link or bond service at its declared boundary. The local multi-WAN controller chooses which eligible, buyer-authorized physical legs to use. MPTCP is the first candidate for combining compatible TCP paths to a common bonding endpoint. The resulting virtual transport presents one authenticated FIPS adjacency. FIPS alone selects the next hop using its normal tree coordinates, Bloom reachability and link-quality policy. Do not mix monetary prices into the tree or MMP quality cost; no global price map or separate market router is required.

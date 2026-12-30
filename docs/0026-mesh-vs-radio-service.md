@@ -1,6 +1,8 @@
 # 0026 — Choose the gate by the service sold
 
-**Decision for experiments, 2026-12-30.** Keep authenticated mesh transit and local radio retransmission as distinct products. Neither promises end delivery. The choice of radio payment representation is open; [RF0–RF3](../EXPERIMENTS.md#rf0-feasibility-sheet) have not run.
+**Decision for experiments, 2026-12-30.** Keep authenticated mesh transit and local radio retransmission as distinct products. Neither promises end delivery. The choice of radio payment representation is open. [RF0–RF3](../EXPERIMENTS.md#rf0-feasibility-sheet) have bounded offline models, not physical acceptance.
+
+[ADR 0027](0027-radio-independent-transport-adapters.md) selects Seeed nRF54L15/LR2021 direct-FLRC as the first reference, not the service definition. Start with a host gate controlling the relay's actual outbound path. A later MCU gate must cover every transmission path and account for retries independently of the host. A two-endpoint link is not a paid relay. Compare against an unpaid store-and-forward relay and test a second radio family before claiming portable accounting.
 
 | Decision | A: mesh transit | B: independent digital relay |
 |---|---|---|
