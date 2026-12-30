@@ -23,16 +23,21 @@ no unsafe replay eviction. Credit and unsettled exposure independently <=1000.
 Purchase is a separate control operation, not blocked by data queue/exhaustion;
 fixture driver bounds all operations. No actual rate limiter/outer lane exists.
 
-The identical fixed path/loss schedule for logical and attempt tests is receive
-complete -> validate fixture terms -> reserve -> enqueue -> 2 TX attempts -> no
-receiver receipt -> finish. Unpaid B0/control would enqueue/TX the same bytes
-with no grants, reserves or settlement. The paid abstract model refuses unpaid
-billable frames but `local()` remains unbilled as A's **policy intention**, not
-an FIPS implementation. No causal speed/overhead comparison with A is claimed.
-Unit tests keep TX count and independently injected reception distinct: two TX
-attempts can yield zero received bytes. Fixed synthetic schedules isolate cost:
-logical retry then missed deadline refunds 2; attempts charge 4; airtime two
-attempts would charge 20. No measured stage time, RTT, RAM, CPU or goodput exists.
+The corrective `matched.py` replay executes an independent unpaid queue control
+and logical/attempt/airtime models on the **same 24-event authored schedule**.
+The control enqueues/TXs without any grants, reserves or settlement; its finance
+slots are inert. Paid arms are funded identically to avoid admission changing
+the traffic. Five frames cover successful retry, partial ceiling, lost service,
+expiry and retry cap. Each arm records 6 TX, 96 received bytes and 3 drops.
+Net charges are 0/4/12/60 for unpaid/logical/attempt/airtime; logical refunds 6,
+attempt releases 12 and airtime releases 60 unused units. Full reports/outcomes
+are emitted per slot, not just totals. [Corrective raw evidence](../../results/RF1-matched-correction-2026-12-30.md)
+retains the original evidence and explains the prior prose-only control gap.
+
+The paid abstract model refuses unpaid billable frames but `local()` remains
+unbilled as A's **policy intention**, not an FIPS implementation. No causal
+speed/overhead comparison with A is claimed. Receipt is injected separately
+from TX. No measured stage time, airtime, RTT, RAM, CPU or goodput exists.
 
 ## Reconciliation and restart
 
@@ -43,7 +48,10 @@ pending, true = confirmed. Only confirmation clears outstanding exposure;
 settlement never recredits data. Identical payment/frame retries return duplicate;
 conflicting ownership/terms are rejected. No duplicate grant/debit. Same key
 label can recover a checkpoint; unrelated key cannot consume its balance.
-Every transition is checked across trusted restart snapshots in tests. Partial
+The matched replay checks 24 committed event boundaries per paid tariff using
+`Model.snapshot/restore`: immediate report and every remaining outcome/report/
+full state match uninterrupted execution (276 suffix comparisons per tariff).
+This covers this schedule only, not every possible transition or crash. Partial
 attempt ceiling releases unused funds; failed logical service refunds; attempt/
 airtime service does not promise reception. These tariffs are never combined.
 
@@ -58,7 +66,12 @@ only supports RF2/RF3 arithmetic prerequisites, not production purchasing.
 
 ## CLI
 
-Input: JSON `{ "tariff": "logical", "events": [...] }`. Events are positional
+`python experiments/radio/matched.py` emits the fixed matched schedule, all four
+traces, final reconciliation and checkpoint counts as JSON. It takes no input
+and opens no sockets. Run without Python optimization so invariant assertions
+remain enabled. This is a fixed fixture runner, not a radio or trace-file API.
+
+For the separate general accounting oracle `credit.py`, input: JSON `{ "tariff": "logical", "events": [...] }`. Events are positional
 arrays `purchase(id,key,amount)`, `admit(id,key,size,max_attempts,at)`, `tx(id,at)`,
 `finish(id,received_bool)`, `settle(payment_id,confirmed_bool)`; report is numeric
 reconciliation only. Invalid traces exit 2. These are local test instructions,
