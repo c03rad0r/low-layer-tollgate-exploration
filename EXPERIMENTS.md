@@ -30,6 +30,8 @@ No bench required. Produce one row per workload × firmware/PHY version × messa
 
 ## RF1 single relay
 
+**Justified offline subset:** [synthetic accounting oracle](experiments/radio/rf1-accounting.md), [raw results](results/RF1-2026-12-30.md). Not a radio gate or durable implementation. Actual RF arms/settlement measurements remain blocked; RF2/RF3 may reuse reconciled arithmetic only.
+
 Start with approved synthetic/saved trace fixtures, then separately gated test-mint and device validation. Use one active gate at a time; no bonding. Reuse [availability](experiments/virtual-transports/availability-replay.md) and [deadline](experiments/virtual-transports/vt02-decision-runbook.md) definitions where applicable, not tunnel billing fields.
 
 1. **RF1a — matched cost.** Pair A with unpaid mesh transit and feasible B1/B2 with unpaid B0 using the same store-and-forward path: RX complete → validate → reserve and journal → enqueue → TX → reconcile (no financial operations in B0). Fix traffic, loss schedule, route, payload mix and tariff within each comparison. Compare incremental cost against each control; disclose different endpoints, PHY or topology and avoid causal speed rankings across them. Record per-stage times, idle/loaded RTT, goodput, airtime, CPU, peak RAM, writes, retries, drops and dwell.
