@@ -8,7 +8,7 @@ commit.
 
 [EXPERIMENTS.md](EXPERIMENTS.md) owns the comparison designs and stop rules;
 [CHECKLIST.md](CHECKLIST.md) tracks completion. The numbered phases below retain
-their original scope, not a new execution order or schedule. No run is authorized.
+their original scope, not a new execution order or schedule. Only the finite local synthetic subset was authorized; [combined closeout](results/RF-closeout-2026-12-30.md) records completion and exact remaining blockers. No live/physical run is authorized.
 
 - **Offline baseline complete:** P/Q, R1–R5 and S1–S2 [landed or verified](EXPERIMENTS.md#offline-milestones). The schedule, availability, tariff and deadline replays do not establish physical performance, paid operation or an SLA.
 - **RF0 offline classification complete:** [ledger and limits](experiments/radio/README.md), [raw evidence](results/RF0-2026-12-30.md). Actual radio profile eligibility remains blocked; synthetic arithmetic is not wire support. Under [ADR 0026](docs/0026-mesh-vs-radio-service.md), RF1 compares mesh transit and digital retransmission against their own unpaid controls. Require bounded recovery and reconciled usage and settlement before RF2 (upstream purchasing) or RF3 (local price policy). Do not require multi-hop or bonding to decide the single-relay question.
