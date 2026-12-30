@@ -73,8 +73,10 @@ class Model:
         used = sum(f['cost'] + f['reserved'] for f in frames.values() if f['terms'][0] == key)
         if granted - used < reserve:
             return 'unpaid'
-        frames[frame] = dict(terms=terms, unit=unit, reserved=reserve,
-                             cost=0, tx=0, done=False, received=False)
+        cost = reserve if self.s['tariff'] == 'logical' else 0
+        frames[frame] = dict(terms=terms, unit=unit, reserved=reserve - cost,
+                             cost=cost, tx=0, done=False, received=False)
+        self.s['charged'] += cost
         return 'accepted'
 
     def tx(self, frame, at):
@@ -89,7 +91,7 @@ class Model:
             return 'expired'
         if f['tx'] == f['terms'][2]:
             return 'retry_cap'
-        charge = f['unit'] if self.s['tariff'] != 'logical' or f['tx'] == 0 else 0
+        charge = 0 if self.s['tariff'] == 'logical' else f['unit']
         f['reserved'] -= charge
         f['cost'] += charge
         self.s['charged'] += charge

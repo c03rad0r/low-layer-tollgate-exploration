@@ -12,8 +12,8 @@ to measure a feasible radio or implementing a new protocol.
 ## Fixed model
 
 One unit of service is a synthetic complete frame 1..255 B, not an actual wire
-frame. Logical tariff is 2 units/frame, charged at first simulated outgoing TX
-from a reserved authorization; seller absorbs retries and refunds missed service
+frame. Logical tariff is 2 units/frame, charged once on validated synthetic acceptance
+before enqueue; seller absorbs retries and refunds missed service
 on completion/expiry. Attempt tariff reserves 2 units x authorized attempts;
 airtime tariff reserves 10 units x attempts, **each attempt assumed 10 arbitrary
 airtime units**, not measured microseconds. Only one tariff per model. Maximum

@@ -3,9 +3,9 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
-## Mesh transit vs radio frames — proposed, not run
+## Mesh transit vs radio frames — finite offline subset complete; physical NOT RUN
 
-[Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Planning only, no execution authorization.
+[Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Operator authorized local synthetic implementation only. [Combined raw closeout and merge SHAs](results/RF-closeout-2026-12-30.md): 526 tests +14 subtests, new/changed 392/392 lines and 168/168 branches (100% each); combined RF/VT 1117/1117 and 456/456. Logical tariff corrected to acceptance debit, with cancellation refund. No physical/service eligibility or production acceptance.
 
 - [x] RF0 offline classification: [ledger](experiments/radio/README.md), [raw results](results/RF0-2026-12-30.md); 459 tests + 14 subtests, new 47/47 lines and 16/16 branches. Invalid legacy token shape serialized; B1 single-frame NO FIT; actual B0/B2/fragmented profiles INSUFFICIENT, not hardware acceptance.
 - [!] RF0 physical eligibility: selected established outer encoding, PHY boundary, airtime and device resource measurements missing. No actual radio arm advanced.

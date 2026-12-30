@@ -34,6 +34,7 @@ def test_unpaid_local_queue_retry_and_refund():
     m.purchase('p', 'alice', 10)
     assert m.admit('f', 'bob', 32, 3, 0) == 'unpaid'
     assert m.admit('f', 'alice', 32, 3, 0) == 'accepted'
+    assert m.report()['charged'] == 2
     assert m.admit('f', 'alice', 32, 3, 0) == 'duplicate'
     assert m.tx('f', 1) == 'tx'
     assert m.tx('f', 2) == 'tx'
@@ -144,6 +145,8 @@ def test_conflicts():
         m.tx('f', 4)
     with pytest.raises(ValueError):
         m.finish('f', True)
+    assert m.report()['charged'] == 2
+    m.finish('f', False)
     assert m.report()['charged'] == 0
 
 

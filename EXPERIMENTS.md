@@ -2,7 +2,7 @@
 
 ## Remaining experiments
 
-**2026-12-30 · planning only.** [Checklist](CHECKLIST.md) owns status; [roadmap](ROADMAP.md) owns phase exits. [Offline milestones](#offline-milestones) are complete. All RF comparisons and physical VT acceptance are **NOT RUN**. The bench is not ready. No new experiment, implementation or deployment is authorized.
+**2026-12-30 · finite offline subset complete.** [Checklist](CHECKLIST.md) owns status; [roadmap](ROADMAP.md) owns phase exits. [Earlier offline milestones](#offline-milestones) remain complete; [RF/VT offline closeout](results/RF-closeout-2026-12-30.md) records authorized bounded synthetic work and normal merges. Actual RF comparisons and physical VT acceptance are **NOT RUN**. The bench is not ready. No live experiment, hardware, payment or deployment is authorized by this offline work.
 
 | Track | Order and dependency |
 |---|---|
