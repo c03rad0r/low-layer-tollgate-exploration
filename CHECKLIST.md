@@ -3,6 +3,16 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
+### [Relay economics](EXPERIMENTS.md#relay-economics) — [ADR 0028](docs/0028-relay-economics.md)
+
+- [ ] E1 Compare funding, evidence, disputes and exclusion.
+- [ ] E2 Exhaust one hop; measure refill and route policy.
+- [ ] E3 Compare returning quotes, caches and class bands.
+- [ ] E4 Reconcile holds, refunds and simulated voucher resale.
+- [ ] E5 Capture class visibility; test allowed subflows separately.
+- [ ] E6 Rotate identities independently; reconcile remaining credit.
+- [ ] Paper: cite mechanisms from ADR 0028 alongside results, trust assumptions and limitations.
+
 ## Portable radio profiles — planned, NOT RUN
 
 [Experiment criteria](EXPERIMENTS.md#portable-radio-profiles) · [Adapter decision](docs/0027-radio-independent-transport-adapters.md). These extend, not replace, the matched accounting replay.

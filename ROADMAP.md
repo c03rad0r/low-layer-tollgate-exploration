@@ -4,6 +4,10 @@ Each phase has an exit criterion that is a *measurement*, not a feeling. If an
 experiment invalidates an assumption, update `docs/` and this file in the same
 commit.
 
+## Relay economics extension (planned)
+
+[ADR 0028](docs/0028-relay-economics.md) → [E1–E6](EXPERIMENTS.md#relay-economics). Model quote traffic and reservations offline first. After RF1 reconciliation measure funded tabs, disputes and asymmetric depletion before route policy; verify class visibility before MPTCP. Vary rotation independently. Advance only with reconciled counters, zero unauthorized spend and reported control cost vs cached quotes. Negative results count. No new hardware or publication claim.
+
 ## Remaining work by dependency (2026-12-30)
 
 [EXPERIMENTS.md](EXPERIMENTS.md) owns the comparison designs and stop rules;
