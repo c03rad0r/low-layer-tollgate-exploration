@@ -6,6 +6,8 @@ the per-MAC token bucket is compared across nft/tc/BPF
 (`results/E4-2026-11-03-per-mac-token-bucket.md`). The `ndsctl` half is still
 blocked on a real AP.
 
+**Scope note (2026-12-30):** This Ethernet/AP test remains distinct from [ADR 0026](0026-mesh-vs-radio-service.md). Filtering an attachment does not test authenticated prepaid radio retransmission.
+
 ## The hypothesis
 
 NoDogSplash / `ndsctl` gates **IP-family** traffic by MAC. It installs firewall

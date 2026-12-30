@@ -4,53 +4,16 @@ Each phase has an exit criterion that is a *measurement*, not a feeling. If an
 experiment invalidates an assumption, update `docs/` and this file in the same
 commit.
 
-## Virtual transport baseline — offline first
+## Remaining work by dependency (2026-12-30)
 
-[EXPERIMENTS.md](EXPERIMENTS.md) and [ADR 0025](docs/0025-priced-virtual-transports.md)
-set the current ownership boundary: local authorized transport selection below FIPS;
-FIPS retains next-hop routing. Earlier price-in-link-cost experiments are historical,
-not the adopted baseline. The [offline replay tool](experiments/virtual-transports/README.md)
-and Q0–Q4 are landed (see CHECKLIST). R1 [saved-source parsing](experiments/virtual-transports/raw-import-runbook.md)
-adds only pinned route-get/iperf JSON with independent normalized socket observations;
-R1 landed by human merge of PR9 at `ab216b12b74dd0876d07666526784e4665dc097f`,
-including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`; parent canonical validation passed
-156 tests, 382/382 statements and 138/138 branches. No recorded reviews; no approval/CI claim.
-[Semantic revalidation](results/VT-r1-2026-12-29.md): 156 offline tests,
-importer 94/94 executable lines and 32/32 branch destinations. Route lookup is
-prediction only; per-flow egress/progress needs independent observations.
-This is not physical validation.
-B1 requires authorized bench readiness;
-no fleet, payment, FIPS or deployment changes are included. VT-02's early stream/datagram
-kill test follows matched VT-01 bench baselines; VT-03–06 remain gated as in the tracker.
+[EXPERIMENTS.md](EXPERIMENTS.md) owns the comparison designs and stop rules;
+[CHECKLIST.md](CHECKLIST.md) tracks completion. The numbered phases below retain
+their original scope, not a new execution order or schedule. No run is authorized.
 
-### R4 / VT-06 offline slice
-
-The [finite synthetic tariff comparison](experiments/virtual-transports/tariff-replay.md)
-is locally implemented/tested; [evidence](results/VT-r4-2026-12-29.md) reports
-100% new line/branch coverage and existing suite results. Accepted quotes stay
-immutable; only new synthetic quotes can receive bounded published discounts.
-Reserve/latency/budget constraints remain hard limits, not price-derived capacity.
-Human review, merge/default verification and physical calibration are pending.
-This adds no live pricing, payments, controller or SLA, and closes no other R slice.
-
-### R3 synthetic availability slice (2026-12-29)
-
-Additive [availability replay](experiments/virtual-transports/availability-replay.md)
-is implemented locally with strict synthetic contract, full/observed denominators,
-unknown time and sustained/censored outage recovery. Single/static-backup and
-independent/common-failure fixtures are compared without an SLA or combined speed
-claim. [Updated evidence](results/VT-r3-2026-12-29.md): combined R1 + R3 178 offline
-tests, 473/473 production statements and 186/186 branch destinations; R3 new
-executable logic 91/91 lines and 48/48 branch destinations. Pending normal review/merge and
-canonical verification. Bench gates and other R slices remain unchanged.
-
-## Proposed next comparison — mesh transit vs digital radio frames
-
-1. Check frame and firmware feasibility: complete proof/grant encoding, target packet cap, bounded MCU buffering and storage budget. Use software and test mint first; hardware remains unrun and separately gated.
-2. Compare the existing authenticated FIPS transit pause with FIPS-blind store-and-forward radio admission, testing per-frame proofs and authenticated prepaid tabs against a matched unpaid relay. Keep this distinct from Phase 7's Ethernet MAC gate and from VT bench acceptance.
-3. Reconcile delivered bytes, relay attempts/airtime, credit, deferred settlement and recovery after exhaustion or interruption. Report feasibility and overhead even if the full-proof frame gate fails.
-
-**Exit:** recorded [A/B evidence and accounting](EXPERIMENTS.md#candidate-follow-on--mesh-transit-vs-radio-frame-enforcement-not-run), with an explicit decision on which service each gate can sell. Chained tabs and price-aware bonding are follow-ons; neither is needed for this comparison.
+- **Offline baseline complete:** P/Q, R1–R5 and S1–S2 [landed or verified](EXPERIMENTS.md#offline-milestones). The schedule, availability, tariff and deadline replays do not establish physical performance, paid operation or an SLA.
+- **Next planning deliverable:** [RF0](EXPERIMENTS.md#rf0-feasibility-sheet) classifies complete frame profiles before building. Under [ADR 0026](docs/0026-mesh-vs-radio-service.md), RF1 compares mesh transit and digital retransmission against their own unpaid controls. Require bounded recovery and reconciled usage and settlement before RF2 (upstream purchasing) or RF3 (local price policy). Do not require multi-hop or bonding to decide the single-relay question.
+- **Independent bench track, blocked:** [ADR 0025](docs/0025-priced-virtual-transports.md) keeps transport selection local and routing with FIPS. Obtain matched VT-01 evidence before the VT-02 stream kill test or VT-03 mesh. VT-04 needs a controlled relay, not a bond. VT-05 needs independent alternate routes and an unresolved bottleneck. Calibrate VT-06 against observed capacity before considering live discounts. Earlier price-in-routing tests are historical, not baseline policy.
+- **Existing gates in parallel:** finish [transport parity and settlement](EXPERIMENTS.md#existing-experiments-and-release-gates) using the existing IDs. Phases 8–11 require actual service enforcement, device fault recovery and operational acceptance before even a capped pilot. A radio comparison is not release acceptance.
 
 ## Phase 0 — Seams (1 week)
 
@@ -210,14 +173,3 @@ the module; 802.1X / OWE / per-client VLAN evaluated as the stronger option.
 
 **Exit:** unauthorised MACs cannot put `0x2121` frames on the link at line
 rate, and the doc says plainly that this is rate control, not authorisation.
-
-## VT R2 — bench preparation (2026-12-29)
-
-Local R2 preparation/replay is implemented; human review, merge and canonical
-verification are still required. [Runbook](experiments/virtual-transports/bench-runbook.md)
-freezes comparison order, workloads, profile/direction cells, evidence names,
-faults and stop/cleanup gates without any target execution.
-[Evidence](results/VT-r2-2026-12-29.md) records 111 offline tests and 100% new
-line/branch coverage (35/35 statements, 6/6 branch destinations), plus the existing
-sidecar suite. Hardware/paid VT-01 acceptance remains NOT RUN and separately gated;
-no other R slice or production readiness is claimed.

@@ -1,25 +1,51 @@
 # Low-layer TollGate experiments
 
-Status: P0–P5 landed in [PR #6](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/6), canonical `master` verified at `5c6ef355d8444b0e09047a0443ae5bae05098887`. Q0–Q4 bounded offline capture milestone landed in [PR #7](https://github.com/c03rad0r/low-layer-tollgate-exploration/pull/7); canonical `master` inclusion verified at `ef174bf7878673bdb696dcd275777a33a88d10a5`. [Merged-tree verification](results/VT-q-landing-2026-12-29.md): 98 offline tests, 100% production line/branch coverage, sidecar 194 tests + 14 subtests. No recorded GitHub reviews/checks; this is not a CI or approval claim. R1 now adds a bounded [saved-source importer](experiments/virtual-transports/raw-import-runbook.md) for pinned route-get/iperf JSON with independently supplied normalized socket observations ([semantic revalidation](results/VT-r1-2026-12-29.md): 156 tests, importer 94/94 executable lines and 32/32 branch destinations; route lookup is prediction only, not egress proof). Human `c03rad0r` merged R1 PR9 at `ab216b12b74dd0876d07666526784e4665dc097f`, including `b8e1d2fe29a96d3f17ec30269cbdc8a45ee12bcd`; parent canonical verification passed 156 tests with 382/382 statements and 138/138 branches ([integration evidence](results/VT-r3-2026-12-29.md)). No recorded reviews; no approval/CI claim. Arbitrary ss/Linux parsing and further availability/outage analysis remain deferred. VT-01, VT-02 and VT-03 physical acceptance **NOT RUN**, blocked on bench readiness. See [capture replay evidence](results/VT-capture-2026-12-29.md) and [runbook](experiments/virtual-transports/capture-runbook.md). Companion decision (unchanged): `docs/0025-priced-virtual-transports.md`. This tracker is submitted as `EXPERIMENTS.md` for the canonical default branch of `c03rad0r/low-layer-tollgate-exploration`, linked from `CHECKLIST.md` and `ROADMAP.md`, with the companion ADR at `docs/0025-priced-virtual-transports.md` (number verified free at canonical base `92a1329`). This tracker does not supersede existing experiment IDs or results. Use `VT-*` IDs for new evidence in `results/<id>-<date>.md`; save raw evidence before interpretation.
+## Remaining experiments
 
-## Candidate follow-on — mesh transit vs radio-frame enforcement (not run)
+**2026-12-30 · planning only.** [Checklist](CHECKLIST.md) owns status; [roadmap](ROADMAP.md) owns phase exits. [Offline milestones](#offline-milestones) are complete. All RF comparisons and physical VT acceptance are **NOT RUN**. The bench is not ready. No new experiment, implementation or deployment is authorized.
 
-- **A:** authenticated per-peer FIPS forwarding pause. **B:** a FIPS-blind digital relay that buffers the entire outer radio frame, validates it and queues it for retransmission. **B1:** full ecash proof per frame. **B2:** one fixed-increment purchase funds a local tab bound to an authenticated link session; later frames debit it. No ecash change on radio. Rotate tab keys on depletion/closure; measure reconnection with the original key separately from rotation.
-- Size the actual binary encodings against the target frame cap before implementation. The documented LR2021 FLRC baseline is 255 bytes; that is neither the IP MTU nor a typical frame size. Measure payload, fragmentation, airtime, validation and queue latency, idle/loaded RTT, goodput and recovery. Use a matched no-payment store-and-forward control, one active gate at a time, and an independent physical fault. Measure relay forwarding, receiver delivery, renewal reachability and FIPS link survival separately.
-- Compare actual outgoing-attempt or airtime charging under a published cap against accepted-frame billing. Test offline acceptance with compatible relay-locked proofs, capped exposure and durable replay tracking separate from service accounting. Test retry/reboot consistency and batch settlement with a local test mint after backhaul returns. Report settlement traffic separately from forwarding, and distinguish unused/recoverable credit from actual loss.
-- Only after a single-hop result: compare pooled and per-customer chained upstream credit under reroute; keep FIPS reachability discovery separate from price discovery. Price-aware MPTCP and GNUnet continuity are separate follow-ons, not A/B requirements. This plan does not change existing VT acceptance gates.
+| Track | Order and dependency |
+|---|---|
+| [Mesh or radio service](docs/0026-mesh-vs-radio-service.md) | [RF0](#rf0-feasibility-sheet) next → feasible arms of [RF1](#rf1-single-relay) → independent [RF2](#rf2-upstream-purchasing) and [RF3](#rf3-local-policy) decisions |
+| [Virtual transport](docs/0025-priced-virtual-transports.md) | [VT-01](#vt-01--one-paid-bonded-logical-fips-edge-first) matched baseline → [VT-02](#vt-02--early-kill-test-fips-udp-carried-through-mptcp) early kill test and [VT-03](#vt-03--threefour-router-physical-mesh-and-fips-policy-visibility) bottleneck move → conditional [VT-05](#vt-05--later-multipath-over-different-fips-next-hops) |
+| Independent questions | [VT-04](#vt-04--destination-conditional-postage-tollgate--fips-no-bond) needs a fixed chain, not multipath. [VT-06](#vt-06--utilization-spare-capacity-and-pricing-offline-first) needs measured capacity for calibration; use [resilience gates](#resilience-measurement-and-product-gate) across policies. |
+| Carry-over | [Existing experiments and release gates](#existing-experiments-and-release-gates) retain their IDs. Reuse controls and evidence, not verdicts across different services. |
 
-## R3 — additive synthetic availability replay (local, pending review)
+### Run contract
 
-Implemented the separate [availability-v1 replay](experiments/virtual-transports/availability-replay.md):
-service-window and observed-only fractions, unknown time, censored outage durations,
-sustained recovery, declared independent/correlated faults, single-leg/static-backup
-comparisons and failed/zero-delivery cases. [Evidence](results/VT-r3-2026-12-29.md)
-records exact outputs: after integrating landed R1, 178 offline tests and 100%
-production coverage (473/473 statements, 186/186 branches); R3 new logic 91/91,
-48/48. This supersedes the availability deferral above only for synthetic R3 replay;
-evidence-v1 stays unchanged. No SLA, live operation or bench acceptance. Normal
-review/merge and canonical verification remain outstanding; other R slices unchanged.
+1. Scope offline work to documents, synthetic or sanitized saved inputs first. Obtain separate approval for implementation and live fixtures, isolated test-mint activity, and hardware or fleet access. Never use mainnet. For hardware require reserved isolated devices, independent management, disk check before writes, rollback, RF/duty compliance and PRTA router acceptance. Stop on lost control, unexpected egress, breached limits or unsafe recovery; restore and verify the baseline.
+2. Before sampling freeze workload, units, direction, offered load, repetitions, order, thresholds, observation window and rounding. Pair controls and faults, report spread, failures and zero delivery. Missing provenance, unmatched controls or truncated observation mean insufficient evidence, not success or zero loss.
+3. Follow [AGENTS.md](AGENTS.md): scoped raw stdout first in `results/<id>-<date>.md`, then interpretation and checklist update in the same commit. Record operator, nodes, versions/revs, TollGate SHA, exact commands, topology, artifact hashes, clocks and both sides’ counters. Keep secrets, spendable proofs, private addressing and patches out of public artifacts; record redactions. Preserve prior IDs; use RF or VT subtest IDs for new comparisons.
+
+## RF0 feasibility sheet
+
+No bench required. Produce one row per workload × firmware/PHY version × message type. Cite each source and mark fields estimated, verified by serialization, provisioned, cached or unknown. Unknown is never zero.
+
+- **RF0a — boundaries.** Diagram application → FMP → carrier → physical frame for A (peer transit), and opaque payload → authenticated outer frame → PHY for B (one retransmission). Pin exactly what the radio cap includes. Treat 255 B LR2021 FLRC as an input to verify, not an IP MTU, observed distribution or universal limit. Separate preamble and other outside-cap airtime.
+- **RF0b — byte ledger.** Lay out unpaid B0, B1 proof per frame and B2 purchase, data and renewal separately. Subtract lengths, IDs, replay/session fields, authentication tags, lock, witness, proof, grant and fragment metadata from the cap. Compare residual payload with actual serialized workload sizes and their distribution. Count fragments and total airtime per workload, amortizing purchase/renewal across short and long tabs. Overhead ≥ cap rules out single-frame data. If needed, specify sender splitting, bounded reassembly, expiry and fragment vs logical billing; never forward unpaid fragments pending validation.
+- **RF0c — compatibility.** Reference the existing secp256k1 Cashu profile. Only compare BLS if issuer, wallet, library, locked-proof format and redemption interoperate. Illustrative sums such as 48 + 33 = 81 B, 113 B bearer fields or 24 B metadata are **not** supported encoding claims or measurements. Cached denomination keys cost provisioning, refresh and memory, not necessarily airtime. Require complete vectors before asserting savings; assume neither aggregation nor unspentness. Record verification time, flash and RAM still needing measurement.
+- **RF0d — resource limits.** Budget hardware RX FIFO, bounded whole-frame MCU staging, verification workspace, journal and software TX queue separately. Set byte/frame caps, maximum dwell, overflow/drop accounting and control reserve. Queuing cannot fix oversize frames. Freeze minimum useful payload and goodput, maximum airtime overhead, loaded latency, memory, retry charges, exposure and recovery window per workload. Mark each row **feasible for fixture**, **does not fit** or **insufficient evidence**; only eligible rows advance. No hardware pass.
+
+## RF1 single relay
+
+Start with approved synthetic/saved trace fixtures, then separately gated test-mint and device validation. Use one active gate at a time; no bonding. Reuse [availability](experiments/virtual-transports/availability-replay.md) and [deadline](experiments/virtual-transports/vt02-decision-runbook.md) definitions where applicable, not tunnel billing fields.
+
+1. **RF1a — matched cost.** Pair A with unpaid mesh transit and feasible B1/B2 with unpaid B0 using the same store-and-forward path: RX complete → validate → reserve and journal → enqueue → TX → reconcile (no financial operations in B0). Fix traffic, loss schedule, route, payload mix and tariff within each comparison. Compare incremental cost against each control; disclose different endpoints, PHY or topology and avoid causal speed rankings across them. Record per-stage times, idle/loaded RTT, goodput, airtime, CPU, peak RAM, writes, retries, drops and dwell.
+2. **RF1b — exhaustion and recovery.** Start unpaid, purchase, exhaust, renew and close. A should preserve local delivery while blocking transit. B must keep a rate-limited outer top-up lane at zero credit; measure original FIPS link survival vs reconnect rather than assuming inner control is identifiable. Test lost ACK, duplicate purchase, replay, queue overflow, reboot at each durable transition and separately a real path fault. B2 uses fixed increments without ecash change. Recover remaining credit with the same authenticated key; refuse unrelated keys, rotate on closure/depletion and quantify linkability across reconnects. Require one recoverable grant and no duplicate debit.
+3. **RF1c — tariff crossover.** Hold the gate fixed. First debit once per validated, durably accepted logical frame (seller absorbs retries; cancel or credit missed service by deadline). Then reserve a published ceiling, charge only actual outgoing attempts or airtime up to authorized retry/spend caps and release unused funds. Never combine these debits. Separate incoming failures, drops, relay TX, receiver receipts, delivered-but-unpaid bytes, paid service not honoured in-window, outstanding redeemable value and refunds. Report spend per delivered byte or zero delivery. A receipt does not identify a path.
+4. **RF1d — settlement.** Apply the [shared settlement gate](#settlement-gate). Compare waiting for online confirmation against capped deferred acceptance. After backhaul recovery compare batches of 1, 4 and 16 proofs over cold vs reused HTTPS on stable vs intermittent links. Report wire bytes, round trips, elapsed time, retries, outstanding exposure and final balances outside forwarding timings.
+
+Reject a profile on unauthorized TX, blocked top-up, double grant/spend, unexplained balance, unbounded resources or a missed RF0 limit. Report denial, path failure and receiver non-delivery separately. An infeasible B1 need not block B2.
+
+## RF2 upstream purchasing
+
+After RF1 reconciliation reuse [05 buyer role](experiments/05-buyer-role/README.md). **RF2a:** Fix A→B→C, forwarding model, load and tariff. Compare sender-funded hops (known sellers/terms), pooled reseller upstream credit and customer-specific chained tabs. Record quote issuer, reservations, risk and refund owner, header bytes and per-hop linkability. Contrast replacing a local header with nested payments requiring advance route knowledge. **RF2b:** Exhaust each balance separately, cut upstream, then reroute. Measure stranded credit, recovery time and downstream service. Reject longer chains if reserves fail, scope is double charged or customer refunds require upstream recovery. A shared mint is not atomic settlement. Consider bounded route quotes only for an explicit end-to-end ceiling; discovery of reachability does not discover prices.
+
+## RF3 local policy
+
+**RF3a:** With reconciled RF1 costs, compare fixed eligibility against local price-aware selection/shaping. Supply trusted quotes (unit, validity, retry cap), remaining credit, health and measured delivered cost outside frames. Inject stale/unknown offers, exhaustion and flapping. Compare predicted vs actual spend per delivered byte including controls, retries and fragmentation; record switches, goodput and interruptions. Reject unauthorized substitution or cap breach; retain fixed policy absent a predeclared benefit.
+
+**RF3b:** Only after VT-01 proves actual directional subflow progress on compatible IP legs to common endpoints compare single, backup and both active. A non-IP radio is not a subflow. No assumed weighted scheduler, price fields in tree/Bloom/MMP or carrier changes before VT-02. Score speed, continuity and cost independently. Optional application continuity is not an RF gate.
 
 ## Architecture decision
 
@@ -87,9 +113,9 @@ Use FIPS control-socket `show_peers` (MMP and effective depth), `show_links`, `s
 ## VT-06 — Utilization, spare capacity and pricing (offline first)
 
 - [ ] Compare observed utilization (wire rate / estimated usable capacity), headroom (estimated capacity minus offered/carried load, label which), and payload efficiency (delivered useful bytes / wire bytes). Track direction, time window, workload, estimate method, confidence, and age. Unknown capacity means unknown utilization; idle goodput is not a capacity estimate. For LoRa include charged versus available airtime and duty limits; for MPTCP include retransmits/reinjection and loaded RTT. BDP (rate × RTT) tells how much must be in flight to fill the pipe, not how busy it is. FIPS `show_mmp` exposes derived goodput/ETX/RTT and related observations, not the denominator for usable headroom or a price.
-- [ ] Replay synthetic demand and failures against fixed tariffs versus bounded, published discounts for genuinely spare capacity. Protect reserve capacity, price floor, latency and budget; never reprice an accepted quote. Compare utilization, delivered goodput, loaded latency, spend, outage performance and stability. Test standby reserve, idle/no demand, shared bottleneck, stale samples, and cheap-leg overload so low utilization does not automatically produce a discount. Promote nothing to automatic live pricing from simulation alone.
+- [x] R4: Replay synthetic demand and failures against fixed tariffs versus bounded, published discounts for genuinely spare capacity. Protect reserve capacity, price floor, latency and budget; never reprice an accepted quote. Compare utilization, delivered goodput, loaded latency, spend, outage performance and stability. Test standby reserve, idle/no demand, shared bottleneck, stale samples, and cheap-leg overload so low utilization does not automatically produce a discount. Promote nothing to automatic live pricing from simulation alone.
 
-### R4 local offline implementation (2026-12-29)
+### R4 offline implementation (landed)
 
 Finite synthetic VT-06 replay is implemented and locally tested in
 [`tariff_replay.py`](experiments/virtual-transports/tariff_replay.py), with a
@@ -97,8 +123,7 @@ Finite synthetic VT-06 replay is implemented and locally tested in
 [Raw evidence and exact commands](results/VT-r4-2026-12-29.md): 125 offline tests,
 new logic 91/91 statements and 34/34 branch destinations, both 100%.
 Fixed and discount runs preserve failed/idle rows, accepted quote prices,
-budget, latency, price floor, reserve and shared-capacity bounds. Local completion
-only; review/merge/default verification pending. VT-06 physical calibration and
+budget, latency, price floor, reserve and shared-capacity bounds. Merged in PR #12. VT-06 physical calibration and
 live pricing remain unchecked; no automatic promotion from simulation.
 
 ## Resilience measurement and product gate
@@ -106,31 +131,54 @@ live pricing remain unchecked; no automatic promotion from simulation.
 - [ ] Define availability as the fraction of a stated service window meeting the workload's minimum useful rate and maximum latency (unknown observation time separately disclosed). Inject primary loss, backup loss, restoration and correlated/shared failures independently; capture first missed deadline, time until a sustained recovery, outage count/duration, recovery goodput, p50/p95 interruption, delivery ratio and session survival. Compare against both single legs and static backup; publish failed/zero-delivery runs. Record backup-path and common relay dependencies. A speed-and-resilience claim requires the same policy/profile to pass both gates in VT-01, not the best result from two different modes.
 - [ ] Price-test later: per-byte baseline versus a separately disclosed standby reservation (msat/time) plus actual failover usage under a spend cap. Measure the opportunity cost of idle reserve and what the buyer received; define a service window, failover deadline, minimum recovered rate, exclusions and possible credit policy before selling a commitment. Do not sell or infer an SLA from a lab run.
 
-## Bench-independent preparation checklist (Ralph scope)
+### Additional decision rules
 
-- [ ] **P0 — Land baseline docs.** Land this tracker as `EXPERIMENTS.md`, the ADR alongside numbered docs, and links/status in `CHECKLIST.md` and `ROADMAP.md`. Review the existing fork-only `162ebfd` separately; do not publish or silently merge it as a side effect. Base work on confirmed canonical default.
-- [ ] **P1 — Define a portable evidence contract.** Versioned JSON schema/fixtures for paired blocks, direction, mode, workload, endpoint, path/bond identity, measured-vs-estimated values, units, timestamps, missing/stale/unsupported, counter scope/reset and quote/ledger summaries. No raw proofs, credentials or sensitive addressing in public fixtures. Reuse existing harness and policy code where applicable; keep platform-independent analysis separate from read-only collector adapters and export/rendering.
-- [ ] **P2 — Build a read-only bond doctor and comparison CLI.** Use captured/sanitized or synthetic evidence to check expected versus observed initial route, socket negotiation/fallback, per-subflow device/address/role, actual directional byte progress, cap/MTU/CPU hints and same-target/same-tunnel pairing. Compare direct StarGate → StarGate through the relay → other leg through the relay → both through the relay. Classify no provable bond, wrong egress, present-but-idle/backup, relay-only regression, both-active regression, and insufficient evidence; emit supporting facts, hypotheses and next checks, not auto-remediation. Later adapters may read socket, routing, FIPS/MMP and exporter data; no shell or topology changes by default. Keep run manifests and raw inputs independently of dashboards.
-- [ ] **P3 — Build analysis and dashboard fixtures.** Go/no-go for paired goodput and loaded latency, interruption and recovery, effective spend and ledger reconciliation; test unmatched baselines, one-leg/fallback, counter resets, lost evidence, asymmetric directions, budget overruns and common-path loss. Export bounded metrics and an offline dashboard template for matched bond/single baselines, subflow activity, latency, failures, spend and headroom; `missing` must not become `0`. Document how basic-go and Hermes can consume the versioned schema or CLI without importing bench inventory, controller actions or credentials. Do not edit/deploy those repos from this track.
-- [ ] **P4 — Validate offline.** Add deterministic unit, contract and CLI fixture integration tests; require 100% line and branch coverage of new executable logic, plus tests for diagnostic negatives, schema compatibility and parser errors. Run the existing suite too; record commands, denominators, and both coverage percentages. No skipped required gate, vacuous green, or fake hardware pass. Use only a permitted isolated host fixture if available; otherwise report fixture replay separately.
-- [ ] **P5 — Merge gate.** Commit/push scoped work, obtain required review/checks and verify canonical default contains the merged work by remote ref/merge SHA. Await permission/review rather than bypassing gates. Mark offline items complete only when landed and verified. Keep hardware acceptance separate.
-- [ ] **B1 — Blocked on bench:** labgrid reservation, two-router physical VT-01 setup and Hermes matched diagnosis, then VT-02 early kill test and VT-03 controlled bottleneck move. Run no hardware jobs or payments until authorized and ready; PRTA owns router acceptance. VT-04/05, physical calibration of VT-06, Grafana deployment and automatic steering remain later work.
+- VT-03: invalidate runs with unintended adjacency; reject policy that bypasses budget or loop constraints. If moving the bottleneck removes the gain, limit the claim to the constrained edge.
+- VT-04: require exactly one authorized payout on valid acceptance and a bounded refund/expiry path otherwise. Reject ambiguous ownership, replay payout or unbounded locked value; report collusion assumptions separately.
+- VT-05: predeclare net delivered-rate or interruption gain over best single and backup, fairness floor, reorder buffer and spend ceilings. Stop if paths cannot be distinguished or benefit disappears after overhead; do not promote a shared-path result as diversity.
+- VT-06: use matched VT-01 observations to calibrate the R4 model offline. Compare predicted vs observed load, spend, reserve and delay on held-out windows. Freeze error limits first; retain fixed prices if uncertain, unstable or any budget, latency, reserve or quote constraint fails. Live steering and dashboard deployment require separate review.
+
+## Existing experiments and release gates
+
+Use [CHECKLIST.md](CHECKLIST.md) as the live inventory over historical directory status. These are extensions, not new IDs for completed host tests. Before runs pin the FIPS version, local mint image, BLE capability and exposure cap; leave unavailable cells blocked.
+
+| Existing scope | Next comparison and exit |
+|---|---|
+| Phases 0–2: [shared acceptance](experiments/README.md) | Confirm Exp A directional counter boundary by lab Ethernet capture. Keep TCP cut/re-admit and Ethernet beacon/pause as controls; close TCP beacon/payment coverage, then BLE `mark_verified` and isolated Tor (loopback is not payer identity). Compare unpaid → paid → grace → renew → grace expiry/eviction logs and buyer/seller counters on all four. Reject cross-peer credit or discrepancy beyond frozen tolerance. |
+| Phase 4: Exp D | Compare idle, accepted and bounded refused initiations on an isolated fixture. Measure per-attempt CPU, memory, wire cost and admitted-peer latency. Reject retained state growth or interference beyond preset limits. |
+| Phase 7: [E/E3](docs/0006-frame-gate.md) | Real AP only: compare associated-only, authorized and `ndsctl` deauthorized IP vs `0x2121`, with nft control. Record both-side captures, throughput and bypass; any unauthorized crossing defeats the claimed boundary. Integrate AP handling only after results; retain E2/E4 baselines. |
+| Phases 2/6: [05 resale](experiments/05-buyer-role/README.md) | Before RF2 compare `link` vs `e2e` scopes, reconcile all four counters, bound downstream exposure by prepaid upstream less reserve. Require grace and downstream retry indication on upstream cut. |
+| Phase 6: channels and Exp J | Compare `cdk-spilman` behind the gate with prepaid notes; vary lifetime independently of update frequency. Measure authorization latency, bytes, locked value and close/restart reconciliation. Reject stale or duplicate credit. Compare same vs cross-mint buyer time-to-pay and failure rate separately; no swaps on admission path. |
+| Optional checkout | If supported, compare restricted Taler checkout for the first 100 MB, disconnected terminal with online buyer, and pre-purchased local credit with both offline. Measure required connectivity, time to first authorized byte and leakage before purchase; reject general access before grant. Treat Fedimint handoff as a separate instrument, not equivalent evidence. |
+
+### Settlement gate
+
+Phases 3 and 8–11 share this gate with RF1d and paid VT trials. Extend [06 / F and G](experiments/06-local-mint/README.md), not the completed [offline check](results/F-2026-11-03-offline-verify.md), [expiry observation](results/G-2026-11-03-final-expiry.md) or [drain](docs/0016-drain.md) in isolation.
+
+1. Replace structural acceptance in the chosen handler with supported receiver-locked Cashu proofs, trusted mint/keyset provenance, cached-key DLEQ and NUT-11 verification. Test wrong lock/presenter, reclaim and no-reclaim cases, stale/rotated keys, clock uncertainty and expiry margins. Require `valid_until ≤ final_expiry − settlement_window`; key expiry is not a session timer. Reject unverifiable or unsafe grants.
+2. Compare connected operation to stopping the isolated test mint mid-session. Exhaust, renew with preloaded notes, hit the cap and reconnect after short and long outages. Persist replay reservation before service; recover grant and usage separately. Retry lost responses and restart before and after reserve, redeem and SETTLED. Reconcile vault batches with mint outcomes; release exposure only on confirmed redemption. Keep ambiguous, failed and dead-letter balances visible and bounded; no blind recredit. Reject replay, double settlement, cap breach, missing credit or unexplained residuals.
+3. [Phase 8 decisions](docs/0019-balloon-decision-experiments.md): extend BYPASS/SELECTOR with transit laundering, spoof, roam and rebind at verified cut vs alternate path. Extend TWOKEY with varied denominations, independent vs shared acceptors and delayed fleet sync; quantify redemption loss. Compare contact-bound vs durable account recovery through measured LR2021/Wirehair gaps. Reject identity leakage across accounts, unsafe shared exposure or missed contact deadlines. Preserve the existing D5 scope.
+
+### Production sequence
+
+- **Host integration first:** apply [account](docs/0021-npub-prepaid-accounts.md), [relay](docs/0022-app-relay-integration.md) and [application](docs/0023-live-fips-application.md) gates to one selected service/controller. Specify typed OFFER/PAY/ACK/status and rejection schemas. Compare harness with actual forwarding caller and automatic peer/link-down/rebind through an intermediary. Enforce every request, subtract policy drops, test durable offers, clock/key lifecycle and capped accounts, requests and logs. Reject bypass, incorrect charge or divergence after restart.
+- **Device then operations:** follow [production readiness](docs/0020-balloon-production-readiness.md). Compare host vs device timing/RAM, bounded journal compaction, wear, corruption and concurrent writer behavior. Repeat settlement cuts with actual flash power loss, multi-pass outage soak and restart. Require recoverable state and workload limits before provisioning, signed release/rollback, kill-switch and monitored alarm/recovery drills. Block pilot on any unresolved gate. Only after separate approval: one relay, one isolated test mint, conservative cap and evidence review before scaling. Protocol drafting and publication are separate from acceptance.
+
+## Offline milestones
+
+Canonical history through `0caf57f` (radio planning only), not a claim of independent review, CI or hardware success. [Checklist](CHECKLIST.md) retains slice-level verification. Do not repeat these milestones for bench acceptance.
+
+| Scope | Canonical PR / merge | Reusable output and limits |
+|---|---|---|
+| P / Q | #6 `5c6ef35`, #7 `ef174bf`, tracker #8 `7e41237` | [Doctor and evidence-v1](experiments/virtual-transports/README.md), [capture runbook](experiments/virtual-transports/capture-runbook.md), [verification](results/VT-q-landing-2026-12-29.md). Server tunnel meter only. |
+| R1 | #9 `ab216b1` | [Bounded route-get/iperf importer](experiments/virtual-transports/raw-import-runbook.md); [tests](results/VT-r1-2026-12-29.md). No generic ss parser or egress inference from route lookup. |
+| R2 | #10 `d2f8e91` | [Bench schedule](experiments/virtual-transports/bench-runbook.md), [manifest](experiments/virtual-transports/bench-manifest.json), [replay](results/VT-r2-2026-12-29.md): 960 speed runs and 240 fault trials scheduled, not observed. |
+| R3 | #11 `0d7600c` | [Availability replay](experiments/virtual-transports/availability-replay.md), [evidence](results/VT-r3-2026-12-29.md): synthetic faults, unknown time and censored recovery. |
+| R4 / R5 | #12 `e06089a` then offline closeout | [Synthetic pricing](results/VT-r4-2026-12-29.md); R5 verified the combined offline baseline, not a separate implementation PR. |
+| S1–S2 | #13 `d1c9b093c9c54580bbd2b52fad7531ffef06986b` | [Trace replay](results/VT-s1-s2-2026-12-29.md) and [VT-02 decision runbook](experiments/virtual-transports/vt02-decision-runbook.md). Synthetic baseline passed, stalled fixture rejected; no carrier verdict. |
 
 ## Evidence and reference points
 
 - Existing module notes: `docs/Q1-FIPS-OVER-BONDING-PROVEN.md`, `docs/FIPS-OVER-MPTCP-PROVEN.md`, `docs/MPTCP-COST-AWARE-STEERING.md`, `docs/MULTI-WAN-DATAPATH.md`. Q1 measured FIPS subflows but its throughput figures were from iperf: 28.9 wired-only, 4.12 satellite-only, 14.3 bonded Mbit/s (medians); this was not a paid benchmark.
 - PR references to recheck before execution: basic-go #927, #969, #1123–1127, #1254, #1305, #1336 and dormant carrier #1363/#1365/#1366/#1371. Do not treat proposals or dormant scaffolding as deployed.
 - FIPS `docs/reference/control-socket.md`, MMP/forwarding sources at the tested SHA; Hermes orchestration README bond topology and current Grafana topology exporter; PRTA for deployable router acceptance. Keep lab results separate from production/hardware readiness, and keep protocol proposals in `OpenTollGate/tollgate` only.
-
-## VT R2 — bench preparation (2026-12-29)
-
-R2 is implemented and locally replayed, pending human review/merge/default-branch
-verification. [Runbook](experiments/virtual-transports/bench-runbook.md) and
-[manifest](experiments/virtual-transports/bench-manifest.json) prepare four VT-01
-modes across symmetric/asymmetric/shared profiles, directions and one/four streams.
-The deterministic file-only CLI emits 960 paired speed runs and 240 separate fault
-trials; these are schedules, not observations. Capability checks remain NOT RUN.
-[Raw evidence and coverage](results/VT-r2-2026-12-29.md): 111 offline tests,
-323/323 total statements and 112/112 branch destinations; R2 new logic 35/35 and
-6/6. Sidecar: 194 tests + 14 subtests. No live operations, CI or hardware pass,
-no assertion about other R slices. Human review remains required.
