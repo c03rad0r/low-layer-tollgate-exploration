@@ -3,6 +3,18 @@
 Live tracker. `[~]` in progress, `[!]` blocked, `[x]` done. Move finished items
 to the bottom with a date.
 
+## Portable radio profiles — planned, NOT RUN
+
+[Experiment criteria](EXPERIMENTS.md#portable-radio-profiles) · [Adapter decision](docs/0027-radio-independent-transport-adapters.md). These extend, not replace, the matched accounting replay.
+
+- [ ] RF0.1–0.2: pin Seeed firmware and host versions; map frame boundaries, counters and pre-TX enforcement.
+- [ ] RF0.3: pin independent IEEE 802.15.4 implementation and byte-exact vectors for both bindings.
+- [ ] RF0.4: evaluate relay-verifiable authentication and replay handling; assess COSE_Mac0 only if needed.
+- [ ] RF0.5: publish workload fit and grant budgets; compare unchanged accounting and reject unsupported meters across both adapters.
+- [ ] RF1.1–1.2: with sourced traces and eligible profiles, replay half-duplex traffic, renewal, fragment retries and queue limits.
+- [!] RF1.3: firmware build requires approved changes and pinned toolchain.
+- [!] RF1.4: physical validation requires separate authorization, devices and matched controls.
+
 ## Mesh transit vs radio frames — bounded offline subset corrected; physical NOT RUN
 
 [Remaining experiment plan](EXPERIMENTS.md) · [Service decision](docs/0026-mesh-vs-radio-service.md). Operator authorized local synthetic implementation only. [Combined raw closeout and merge SHAs](results/RF-closeout-2026-12-30.md): 526 tests +14 subtests, new/changed 392/392 lines and 168/168 branches (100% each); combined RF/VT 1117/1117 and 456/456. Logical tariff corrected to acceptance debit, with cancellation refund. No physical/service eligibility or production acceptance.
